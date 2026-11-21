@@ -1,0 +1,1137 @@
+{
+  "capture_allowed": true,
+  "dataset": "b2d220",
+  "evaluator_namespace": "b2d_proxy",
+  "families": [
+    "HighwayExit",
+    "InterurbanAdvancedActorFlow",
+    "ConstructionObstacle",
+    "NonSignalizedJunctionRightTurn",
+    "VehicleTurningRoute",
+    "NonSignalizedJunctionLeftTurn",
+    "ConstructionObstacleTwoWays",
+    "VanillaNonSignalizedTurn",
+    "BlockedIntersection",
+    "Accident",
+    "AccidentTwoWays",
+    "NonSignalizedJunctionLeftTurnEnterFlow",
+    "SignalizedJunctionLeftTurn",
+    "SignalizedJunctionLeftTurnEnterFlow",
+    "VehicleTurningRoutePedestrian",
+    "EnterActorFlow",
+    "PedestrianCrossing",
+    "CrossingBicycleFlow",
+    "T_Junction",
+    "VanillaNonSignalizedTurnEncounterStopsign",
+    "ParkedObstacle",
+    "ParkingCrossingPedestrian",
+    "VanillaSignalizedTurnEncounterGreenLight",
+    "OppositeVehicleRunningRedLight",
+    "YieldToEmergencyVehicle",
+    "DynamicObjectCrossing",
+    "HardBreakRoute"
+  ],
+  "family_count": 27,
+  "family_selection": "published_failure_prior_tier_a",
+  "generator_version": "published_prior_plus_fixed_b2d220_split_v1",
+  "model": "uniad",
+  "note": "Published old-protocol route score is a prior only; current M0 failure and Teacher solvability require real local verification. Frozen holdout is evaluation-only.",
+  "project_seed": 20260913,
+  "roles": {
+    "frozen_holdout": [
+      {
+        "published_legacy_b2d_score": 34.24059,
+        "published_legacy_status": "Completed",
+        "route_id": "23659",
+        "scenario_family": "HighwayExit",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 60.0,
+        "published_legacy_status": "Completed",
+        "route_id": "24071",
+        "scenario_family": "InterurbanAdvancedActorFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 22.022,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "24795",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "frozen_holdout",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 27.5568,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "3666",
+        "scenario_family": "NonSignalizedJunctionRightTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 56.778153,
+        "published_legacy_status": "Completed",
+        "route_id": "2144",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 42.0,
+        "published_legacy_status": "Completed",
+        "route_id": "26990",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town03"
+      },
+      {
+        "published_legacy_b2d_score": 37.83,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "25424",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town11"
+      },
+      {
+        "published_legacy_b2d_score": 85.99782,
+        "published_legacy_status": "Completed",
+        "route_id": "2403",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 11.35,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "27494",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "frozen_holdout",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 24.996,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "24816",
+        "scenario_family": "Accident",
+        "split_role": "frozen_holdout",
+        "town": "Town03"
+      },
+      {
+        "published_legacy_b2d_score": 25.734,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "25845",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town15"
+      },
+      {
+        "published_legacy_b2d_score": 22.89,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28087",
+        "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 15.76,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "4683",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 35.0285,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28330",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 8.5428,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "11381",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 12.71,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "27506",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town05"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "14194",
+        "scenario_family": "PedestrianCrossing",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 65.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3099",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 23.71,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "28111",
+        "scenario_family": "T_Junction",
+        "split_role": "frozen_holdout",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 100.0,
+        "published_legacy_status": "Completed",
+        "route_id": "2416",
+        "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 20.016,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "1773",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 23.91,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "24206",
+        "scenario_family": "ParkingCrossingPedestrian",
+        "split_role": "frozen_holdout",
+        "town": "Town03"
+      },
+      {
+        "published_legacy_b2d_score": 0.0,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "25968",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "frozen_holdout",
+        "town": "Town07"
+      },
+      {
+        "published_legacy_b2d_score": 26.19,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "2844",
+        "scenario_family": "OppositeVehicleRunningRedLight",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3364",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "24211",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "frozen_holdout",
+        "town": "Town01"
+      },
+      {
+        "published_legacy_b2d_score": 6.182171,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "26456",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "frozen_holdout",
+        "town": "Town03"
+      }
+    ],
+    "iterative_validation": [
+      {
+        "published_legacy_b2d_score": 81.272055,
+        "published_legacy_status": "Completed",
+        "route_id": "23687",
+        "scenario_family": "HighwayExit",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 60.0,
+        "published_legacy_status": "Completed",
+        "route_id": "24078",
+        "scenario_family": "InterurbanAdvancedActorFlow",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 15.777598,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2513",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 48.0,
+        "published_legacy_status": "Completed",
+        "route_id": "2115",
+        "scenario_family": "NonSignalizedJunctionRightTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 70.466065,
+        "published_legacy_status": "Completed",
+        "route_id": "2943",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 30.955592,
+        "published_legacy_status": "Completed",
+        "route_id": "2881",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 27.31,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "20920",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 3.12,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "2397",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 5.886499,
+        "published_legacy_status": "Completed",
+        "route_id": "2989",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 52.91,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "24240",
+        "scenario_family": "Accident",
+        "split_role": "iterative_validation",
+        "town": "Town10HD"
+      },
+      {
+        "published_legacy_b2d_score": 35.4,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "1852",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 22.743,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28229",
+        "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 20.7,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "4468",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 37.6545,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28198",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "iterative_validation",
+        "town": "Town15"
+      },
+      {
+        "published_legacy_b2d_score": 80.0,
+        "published_legacy_status": "Completed",
+        "route_id": "2164",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 24.27,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2201",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 18.920376,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "27529",
+        "scenario_family": "PedestrianCrossing",
+        "split_role": "iterative_validation",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 100.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3086",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 100.0,
+        "published_legacy_status": "Completed",
+        "route_id": "26458",
+        "scenario_family": "T_Junction",
+        "split_role": "iterative_validation",
+        "town": "Town07"
+      },
+      {
+        "published_legacy_b2d_score": 80.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3184",
+        "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 100.0,
+        "published_legacy_status": "Completed",
+        "route_id": "25383",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "iterative_validation",
+        "town": "Town15"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "18252",
+        "scenario_family": "ParkingCrossingPedestrian",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 100.0,
+        "published_legacy_status": "Completed",
+        "route_id": "14842",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 12.1,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "2082",
+        "scenario_family": "OppositeVehicleRunningRedLight",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3380",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 100.0,
+        "published_legacy_status": "Completed",
+        "route_id": "24333",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "iterative_validation",
+        "town": "Town15"
+      },
+      {
+        "published_legacy_b2d_score": 60.0,
+        "published_legacy_status": "Completed",
+        "route_id": "26406",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "iterative_validation",
+        "town": "Town04"
+      }
+    ],
+    "train_seed": [
+      {
+        "published_legacy_b2d_score": 30.686538,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "24041",
+        "scenario_family": "HighwayExit",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 45.166037,
+        "published_legacy_status": "Completed",
+        "route_id": "23658",
+        "scenario_family": "HighwayExit",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": null,
+        "published_legacy_status": null,
+        "route_id": "23670",
+        "scenario_family": "HighwayExit",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 36.0,
+        "published_legacy_status": "Completed",
+        "route_id": "23700",
+        "scenario_family": "InterurbanAdvancedActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 36.0,
+        "published_legacy_status": "Completed",
+        "route_id": "23708",
+        "scenario_family": "InterurbanAdvancedActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 60.0,
+        "published_legacy_status": "Completed",
+        "route_id": "23695",
+        "scenario_family": "InterurbanAdvancedActorFlow",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 21.684,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "24367",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town06"
+      },
+      {
+        "published_legacy_b2d_score": 22.516,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "24785",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 23.01,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2509",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 6.061424,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2903",
+        "scenario_family": "NonSignalizedJunctionRightTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 17.91816,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "3670",
+        "scenario_family": "NonSignalizedJunctionRightTurn",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 80.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3676",
+        "scenario_family": "NonSignalizedJunctionRightTurn",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 17.961666,
+        "published_legacy_status": "Completed",
+        "route_id": "3708",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 27.594011,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "3717",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 48.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3712",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 20.4672,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2086",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 25.536,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2091",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 80.0,
+        "published_legacy_status": "Completed",
+        "route_id": "2084",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 24.4725,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "1833",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 24.6415,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2606",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 27.31,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "1825",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 3.3,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "3890",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 8.02,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "3178",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 10.9,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "2390",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 23.452673,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "2215",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 28.494013,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "2204",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 32.712,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "27532",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "published_legacy_b2d_score": 20.514,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2534",
+        "scenario_family": "Accident",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 20.772,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "3307",
+        "scenario_family": "Accident",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 23.574,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2539",
+        "scenario_family": "Accident",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 33.83,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "25857",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town05"
+      },
+      {
+        "published_legacy_b2d_score": 39.9,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "3410",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 41.82,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2643",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 17.01822,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28219",
+        "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 30.86,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28093",
+        "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 31.2,
+        "published_legacy_status": "Completed",
+        "route_id": "28210",
+        "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 15.846867,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "4183",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 30.09,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "4669",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 60.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3936",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 17.68,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28099",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 26.71,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28243",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 27.846457,
+        "published_legacy_status": "Completed",
+        "route_id": "28241",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 6.3,
+        "published_legacy_status": "Completed",
+        "route_id": "10857",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 24.63,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "3737",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 25.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3731",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 22.234405,
+        "published_legacy_status": "Completed",
+        "route_id": "11755",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 42.0,
+        "published_legacy_status": "Completed",
+        "route_id": "11715",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3749",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 11.368124,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "27582",
+        "scenario_family": "PedestrianCrossing",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "published_legacy_b2d_score": 16.115,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "25863",
+        "scenario_family": "PedestrianCrossing",
+        "split_role": "train_seed",
+        "town": "Town07"
+      },
+      {
+        "published_legacy_b2d_score": 20.07,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "27515",
+        "scenario_family": "PedestrianCrossing",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "published_legacy_b2d_score": 20.11,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "3100",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 26.54,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "3090",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 98.704937,
+        "published_legacy_status": "Completed",
+        "route_id": "3093",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 17.84018,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "28154",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town10HD"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "28035",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town01"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "28048",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town02"
+      },
+      {
+        "published_legacy_b2d_score": 80.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3189",
+        "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 80.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3904",
+        "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 80.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3905",
+        "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 20.952,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "25318",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "train_seed",
+        "town": "Town05"
+      },
+      {
+        "published_legacy_b2d_score": 21.708,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "24757",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "train_seed",
+        "town": "Town06"
+      },
+      {
+        "published_legacy_b2d_score": 22.74,
+        "published_legacy_status": "Failed - TickRuntime",
+        "route_id": "2554",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3248",
+        "scenario_family": "ParkingCrossingPedestrian",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3255",
+        "scenario_family": "ParkingCrossingPedestrian",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 92.24,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "24294",
+        "scenario_family": "ParkingCrossingPedestrian",
+        "split_role": "train_seed",
+        "town": "Town02"
+      },
+      {
+        "published_legacy_b2d_score": 0.0,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "14862",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 0.0,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "14909",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 0.0,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "25975",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "train_seed",
+        "town": "Town07"
+      },
+      {
+        "published_legacy_b2d_score": 17.95,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "26950",
+        "scenario_family": "OppositeVehicleRunningRedLight",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "published_legacy_b2d_score": 19.51,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "2847",
+        "scenario_family": "OppositeVehicleRunningRedLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 35.98,
+        "published_legacy_status": "Failed - Agent got blocked",
+        "route_id": "26944",
+        "scenario_family": "OppositeVehicleRunningRedLight",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "25378",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3373",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 70.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3378",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "17752",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "24224",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town02"
+      },
+      {
+        "published_legacy_b2d_score": 50.0,
+        "published_legacy_status": "Completed",
+        "route_id": "24252",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "published_legacy_b2d_score": 10.675197,
+        "published_legacy_status": "Completed",
+        "route_id": "24330",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "train_seed",
+        "town": "Town10HD"
+      },
+      {
+        "published_legacy_b2d_score": 60.0,
+        "published_legacy_status": "Completed",
+        "route_id": "24781",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "train_seed",
+        "town": "Town01"
+      },
+      {
+        "published_legacy_b2d_score": 100.0,
+        "published_legacy_status": "Completed",
+        "route_id": "3540",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "train_seed",
+        "town": "Town13"
+      }
+    ]
+  },
+  "schema_version": "uniad_stage1_route_set_v1",
+  "source_sha256": {
+    "protocol/manifests/evidence/public_b2d/uniad_b2dzoo_legacy_route_scores_v1.json": "ec60080014b055402bc6e2dbc5f9250fa48087a4c6368dffe94f06e0c9a887d9",
+    "protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json": "9ddb82b8db66f28310d7ee4b2d2bebffc74a1c48ec62bed06a40d8b2aa8cfc9e",
+    "reports/b2d_public_failure_analysis_v1/tables/stage1_priority.csv": "a664361f74937204806b3a6d60417713cf4a6309851b414c5c0bf8e1306a76e9"
+  },
+  "split_algorithm": "stable_hash_sort_v1",
+  "status": "route_selection_prior_teacher_label_pending",
+  "training_allowed": false
+}

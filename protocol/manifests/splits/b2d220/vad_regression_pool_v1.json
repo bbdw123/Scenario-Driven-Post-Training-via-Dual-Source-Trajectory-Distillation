@@ -1,0 +1,17 @@
+{
+  "schema_version": "vad_regression_pool_v1",
+  "status": "pending_b2d220_route_identity_acquisition",
+  "evaluator_namespace": "b2d_proxy",
+  "generator_version": "stable_hash_sort_v1",
+  "model": "vad",
+  "routes": [],
+  "fixed_sentinel_routes": [],
+  "rotating_selection": {
+    "count": 5,
+    "seed_required": true
+  },
+  "training_allowed": false,
+  "note": "Populate only from non-weak, high-score routes after route-level evidence is available.",
+  "dataset": "b2d220",
+  "excluded_dataset": "b2d_v0.0.4_training_1100"
+}

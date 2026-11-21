@@ -1,0 +1,18 @@
+# One executed Teacher command per selected world frame.
+schema_version: teacher_v4_multimodal_shadow_observation_v2
+path: teacher_observation.parquet
+format: parquet
+compression: zstd
+nominal_frequency_hz: 20
+required: [schema_version, world_frame, agent_step, carla_elapsed_seconds, control_authority, sensor_frame_ids, teacher_version, coordinate_frame, student_steer, student_throttle, student_brake, teacher_steer, teacher_throttle, teacher_brake, sample_times_seconds, trajectory_xy, controller_input]
+fixed_values:
+  coordinate_frame: carla_ego_x_forward_y_right
+constraints:
+  world_step_time_must_match_timeline: true
+  one_row_per_timeline_row: true
+  applied_control_matches_authority: true
+  trajectory_shape: [6, 2]
+  sample_times_seconds: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+controller_input:
+  required: [speed_mps, navigation_target_right_forward, turn_errors, speed_errors]
+  pid_history_length: 40

@@ -1,0 +1,43 @@
+schema_version: onsite_training_v1
+strategy_version: takeover_balanced_cached_regression
+model:
+  uniad:
+    native_config: third_party/upstream/Bench2DriveZoo/adzoo/uniad/configs/stage2_e2e/base_e2e_b2d.py
+    trainable_prefix: planning_head.reg_branch
+  vad:
+    native_config: third_party/upstream/Bench2DriveZoo/adzoo/vad/configs/VAD/VAD_base_e2e_b2d.py
+    trainable_prefix: pts_bbox_head.ego_fut_decoder
+profiles:
+  validation:
+    strategies: [default]
+    max_steps: 4
+    allow_synthetic_gate: true
+  stage1:
+    strategies: [default]
+    max_steps: 20
+    allow_synthetic_gate: false
+data:
+  source: b
+  control_authority: teacher_takeover
+  target_interval_seconds: 0.5
+  target_steps: 6
+  capture_interval_seconds: 0.05
+imitation:
+  epochs: 200
+  learning_rate: 0.0001
+preference:
+  epochs: 20
+  learning_rate: 0.00001
+  beta: 1.0
+  margin: 0.5
+  standard_deviation_m: 1.0
+optimizer:
+  batch_size: 128
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+  eps: 0.00000001
+  gradient_clip_norm: 1.0
+  m0_anchor_weight: 0.0
+runtime:
+  device: cuda:0
+  cpu_threads: 4

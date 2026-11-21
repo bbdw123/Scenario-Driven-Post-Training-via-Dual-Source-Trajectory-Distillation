@@ -1,0 +1,16 @@
+schema_version: onsite_project_v2
+project_seed: 20260913
+default_model: uniad
+raw_schema: posttraining_v1
+models:
+  uniad:
+    official_checkpoint: weights/models/uniad/official/uniad_base_b2d.pth
+  vad:
+    official_checkpoint: weights/models/vad_b2d_base.pth
+sources:
+  b2d:
+    route_xml: third_party/official/competition/onsite-train-test-integration/leaderboard/data/bench2drive220.xml
+  a:
+    route_xml: third_party/official/competition/onsite-train-test-integration/leaderboard/data/partA.xml
+  b:
+    route_xml: third_party/official/competition/onsite-train-test-integration/leaderboard/data/partB.xml

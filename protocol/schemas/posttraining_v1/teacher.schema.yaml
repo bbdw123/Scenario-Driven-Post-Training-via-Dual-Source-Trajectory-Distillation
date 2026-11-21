@@ -1,0 +1,35 @@
+# New formal Teacher target is a multimodal set; selection is optional.
+schema_version: posttraining_v1
+path_pattern: teacher/<agent_step:08d>.npz
+format: npz
+formal_multimodal:
+  required: [candidate_trajectories, candidate_time_offsets_s, trajectory_valid_mask, candidate_ids]
+  optional: [selected_index]
+  shapes:
+    candidate_trajectories: [K, T, 2]
+    candidate_time_offsets_s: [T]
+    trajectory_valid_mask: [K, T]
+    candidate_ids: [K]
+  constraints:
+    K_range: [6, 12]
+    horizon_seconds: 3
+    finite_numeric_no_object_no_pickle: true
+    trajectory_valid_mask_means_point_exists_not_scorer_acceptance: true
+    score_valid_is_separate_per_candidate_table_field: true
+    candidate_ids_unique_int32: true
+    selected_index_if_present_names_valid_candidate: true
+    no_duplicate_selected_trajectory_array: true
+legacy_selected_first:
+  required: [trajectory, scores]
+  optional: [candidate_trajectories, candidate_scores, selected_index, score_margin]
+  semantics: historical_immutable_raw_and_synthetic_smoke_are_readable_but_file_presence_is_not_label_validity
+formal_candidate_score_link:
+  score_table: teacher_candidate_scores_v1.parquet
+  candidate_set_source: formal
+  candidate_set_sha256: sha256_of_exact_teacher_npz_bytes
+  candidate_ids_and_score_row_order_match: true
+  candidate_score_valid_is_independent_of_trajectory_valid_mask: true
+diagnostic_candidate_extension:
+  trajectory_path_pattern: teacher_candidates/<agent_step:08d>.npz
+  score_table: teacher_candidate_scores_v1.parquet
+  v3_shadow_trajectory_not_promoted: false

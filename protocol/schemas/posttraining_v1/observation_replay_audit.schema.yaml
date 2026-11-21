@@ -1,0 +1,11 @@
+# Derived evidence only. Never update immutable raw episode.json after numerical replay.
+schema_version: observation_replay_audit_v1
+path_pattern: data/derived/<episode_id>/observation_replay_audit_v1/manifest.json
+format: json
+required: [schema_version, source_episode_id, source_manifest_sha256, source_code_commit, checkpoint_sha256, forward_count, missing_sensor_frames, inputs_complete, parity_tested, parity_pass, parity_evidence_ref]
+semantics:
+  inputs_complete: raw_consumed_six_camera_history_references_verified_without_model_forward
+  parity_tested_false_requires_parity_pass_null: true
+  parity_pass_true_requires_actual_same_preprocessing_same_model_trajectory_replay_evidence: true
+  raw_episode_json_never_backfilled: true
+  input_audit_cannot_overwrite_measured_numerical_parity: true

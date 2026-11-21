@@ -1,0 +1,67 @@
+# Shared per-candidate Teacher scores bound to one exact candidate set.
+# Legacy finalized episodes lack the additive source/hash/Teacher columns and remain immutable.
+schema_version: teacher_candidate_scores_v1
+path: teacher_candidate_scores_v1.parquet
+format: parquet
+compression: zstd
+row_grain: one_candidate_per_heavy_frame
+primary_key: [episode_id, agent_step, candidate_set_sha256, candidate_id]
+episode_id_source: enclosing_immutable_episode_identity
+candidate_id_uniqueness_scope: within_exact_candidate_set_only
+required: [world_frame, agent_step, carla_elapsed_seconds, candidate_order_index, candidate_id, candidate_set_source, teacher_id, teacher_version, candidate_set_sha256, trajectory_sha256, score_total, score_valid, component_scores_json, hard_rejection_reason, scorer_namespace, scorer_version, evaluator_namespace, generator_version, input_context_sha256, proposal_config_sha256, candidate_seed]
+fields:
+  world_frame: integer
+  agent_step: integer
+  carla_elapsed_seconds: finite_number
+  candidate_order_index: zero_based_integer
+  candidate_id: nonempty_string
+  candidate_set_source: diagnostic_or_formal
+  teacher_id: formal_episode_teacher_name_or_diagnostic_proposal_generator_name
+  teacher_version: formal_episode_teacher_version_or_diagnostic_generator_version
+  candidate_set_sha256: lowercase_sha256_of_exact_paired_npz_file
+  trajectory_sha256: lowercase_sha256_of_stored_float32_candidate_array
+  score_total: nullable_finite_number
+  score_valid: boolean
+  component_scores_json: json_object_of_finite_numeric_components
+  diagnostics_json: optional_strict_json_object_required_for_scorer_v2_and_later
+  hard_rejection_reason: nullable_nonempty_string
+  scorer_namespace: nonempty_string_except_competition_v1
+  scorer_version: nonempty_string
+  evaluator_namespace: equal_to_scorer_namespace
+  generator_version: nonempty_string
+  input_context_sha256: lowercase_sha256
+  proposal_config_sha256: nullable_lowercase_sha256
+  candidate_seed: nullable_nonnegative_integer
+paired_candidate_paths:
+  diagnostic: teacher_candidates/<agent_step:08d>.npz
+  formal: teacher/<agent_step:08d>.npz
+paired_candidate_required: [candidate_trajectories]
+constraints:
+  candidate_ids_and_score_records_match_npz_trajectory_order: true
+  diagnostic_and_formal_rows_bind_exact_paired_npz_sha256: true
+  same_candidate_id_may_recur_in_another_set: true
+  diagnostic_and_formal_rows_bind_exact_paired_npz_sha256: true
+  same_candidate_id_may_recur_in_another_set: true
+  audit_world_frame_step_time_match_timeline: true
+  all_rows_in_frame_share_scorer_namespace_version_and_generator: true
+  rejected_candidate_has_null_total_and_reason: true
+  valid_candidate_has_finite_total_and_null_reason: true
+  scorer_v2_rows_require_diagnostics_json: true
+  diagnostics_json_contains_only_finite_json_values: true
+  no_fabricated_score_for_v3_shadow: true
+  formal_score_rows_require_selected_teacher_provenance: true
+  one_episode_cannot_mix_formal_and_diagnostic_candidate_sets: true
+  score_valid_does_not_mean_trajectory_valid_mask: true
+  raw_episode_is_immutable: true
+optional_additive_numeric_columns:
+  scoring_context_sha256: nullable_lowercase_sha256_shared_with_peer_table
+  proposal_config_sha256: nullable_lowercase_sha256_shared_with_peer_table
+  scorer_config_sha256: nullable_lowercase_sha256_shared_with_peer_table
+  scorer_config_sha256: nullable_lowercase_sha256_shared_with_peer_table
+  score_safety: nullable_finite_score_number
+  score_comfort: nullable_finite_score_number
+  score_rule: nullable_finite_compliance_score_number
+  score_efficiency: nullable_finite_score_number
+paired_score_contract:
+  teacher_student_same_frame_scorer_namespace_version_context_and_config: true
+  score_dimensions_are_not_official_competition_v1_scores: true

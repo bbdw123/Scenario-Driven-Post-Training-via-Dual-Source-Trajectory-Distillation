@@ -1,0 +1,30 @@
+# Every observed 20 Hz world frame has either real light rows or an empty-set row.
+schema_version: traffic_control_stream_v1
+path: traffic_control_stream_v1.parquet
+format: parquet
+compression: zstd
+frequency_hz: 20
+coordinate_frame: carla_world
+common_required: [world_frame, agent_step, carla_elapsed_seconds, lights_present]
+real_light_row_required: [traffic_light_id, state, affects_ego_available]
+empty_observed_world_row: {lights_present: false, traffic_light_id: null, state: null}
+fields:
+  world_frame: integer
+  agent_step: integer
+  carla_elapsed_seconds: finite_number
+  lights_present: boolean
+  traffic_light_id: nullable_integer
+  state: nullable_carla_light_state
+  x: nullable_number
+  y: nullable_number
+  z: nullable_number
+  rot_roll: nullable_number
+  rot_pitch: nullable_number
+  rot_yaw: nullable_number
+  affects_ego_available: nullable_boolean
+  affects_ego: nullable_boolean
+  trigger_volume: retained_in_lossless_world_sidecar
+constraints:
+  no_fabricated_light_id_for_empty_observed_set: true
+  no_guessed_affects_ego: true
+  missing_observer_is_not_empty_observed_set: true

@@ -1,0 +1,15 @@
+# Optional compact numeric model outputs already present at heavy capture time.
+schema_version: student_outputs_v1
+path_pattern: student/<agent_step:08d>.npz
+format: npz
+required_keys: [planning_trajectory]
+keys:
+  planning_trajectory: finite numeric T x 2, T >= 2
+  additional_outputs: producer-defined finite compact numeric arrays
+constraints:
+  no_object_dtype: true
+  no_pickle: true
+  finite_numeric_dtype_required: true
+  presence_does_not_prove_anchor_checkpoint_identity: true
+  failure_planning_output_must_not_be_used_as_preservation_target: true
+  absent_file_is_valid_when_capability_false: true

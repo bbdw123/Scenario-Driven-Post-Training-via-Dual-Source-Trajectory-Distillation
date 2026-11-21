@@ -1,0 +1,33 @@
+# Raw per-heavy-frame observer data and independently regenerated actor-derived GT.
+schema_version: privileged_gt_v1
+raw_frame:
+  path_pattern: gt/<agent_step:08d>.npz
+  format: npz
+  required: [ego_xy]
+  optional: observer_supplied_numeric_fields_flattened_with_underscore_keys
+  constraints:
+    no_object_dtype: true
+    no_pickle: true
+    finite_numeric_dtype_required: true
+    absent_actor_or_occupancy_fields_must_not_be_fabricated: true
+    canonical_gt_container_is_npz_only: true
+derived_actor:
+  path: <derived-output>/privileged_gt_v1.npz
+  source: actor_state_stream_v1.parquet
+  format: npz
+  required: [actor_ids, positions, velocities, box_extents, frame_steps, frame_offsets, future_positions, future_valid_mask]
+  coordinate_frame: carla_world
+  future_horizon_seconds: [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+  constraints:
+    future_mask_false_for_missing_actor_step: true
+    no_object_dtype: true
+    no_pickle: true
+
+sample_indexed_derived_contract:
+  schema: privileged_targets_v1
+  path: derived/posttraining/v1/<batch>/<model>/<strategy>/sample_targets
+  selection: temporal_samples_v1.parquet exact sample_id and target_forward_id
+  actor_bbox_center_source: provenance/carla_world_observation_v2.jsonl.zst
+  native_detection_parity: false
+  formal_training_requires_bbox_provenance_complete: true
+  raw_episode_never_modified: true

@@ -1,0 +1,23 @@
+# Exact online forward-to-sensor-frame map. Heavy RGB sampling is independent.
+schema_version: model_input_refs_v1
+path: model_input_refs_v1.parquet
+format: parquet
+compression: zstd
+row_grain: one_actual_uniad_model_forward
+required: [agent_step, model_forward_id, carla_world_frame, carla_elapsed_seconds, cam_front_frame_id, cam_front_left_frame_id, cam_front_right_frame_id, cam_back_frame_id, cam_back_left_frame_id, cam_back_right_frame_id, history_forward_ids, history_length, history_complete]
+sensor_asset_pattern: rgb_sensor_frames/<camera>/<sensor_frame_id:08d>.jpg
+sensor_asset_format: jpeg
+semantics:
+  sensor_frame_ids_come_from_actual_forward_input: true
+  repeated_consumed_sensor_frame_is_copied_once_per_camera: true
+  history_forward_ids_are_actual_previous_forward_ids_including_current: true
+  history_length_is_number_of_recorded_causal_forward_ids: true
+  history_complete_means_all_prior_actual_forwards_since_episode_start_are_referenced: true
+  history_refs_do_not_prove_reconstruction_of_recursive_bev_state: true
+  exact_bev_temporal_replay_requires_separate_native_validation: true
+constraints:
+  no_step_parity_or_assumed_sensor_frequency: true
+  forward_ids_strictly_increasing: true
+  six_camera_refs_required_for_each_forward: true
+  all_referenced_jpegs_manifested_with_sha256: true
+  missing_consumed_frame_fails_production_finalize: true

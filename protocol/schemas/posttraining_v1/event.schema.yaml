@@ -1,0 +1,16 @@
+# Event rows preserve supplied evaluator details; the no-event sentinel is not an infraction.
+schema_version: posttraining_v1
+path: events.parquet
+format: parquet
+compression: zstd
+required: [agent_step, carla_elapsed_seconds, schema_version, event_type]
+optional_if_supplied: [carla_world_frame, route_id, message, timestamp_source, evaluator_namespace, generator_version, event_id, severity, source, validity, trigger_type, event_actor_id, event_location_xyz, route_completion, distance_along_route, scenario_name]
+no_event_sentinel:
+  event_type: none
+  agent_step: -1
+  carla_elapsed_seconds: -1.0
+semantics:
+  sentinel_must_be_excluded_from_failure_counts: true
+  do_not_fabricate_unsupplied_evaluator_fields: true
+  supplied_event_type_must_be_nonempty: true
+  runtime_event_sidecar_joined_by_world_frame_and_elapsed_time: true

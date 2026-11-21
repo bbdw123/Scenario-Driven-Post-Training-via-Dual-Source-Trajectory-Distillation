@@ -1,0 +1,96 @@
+schema_version: onsite_collection_v1
+supervision:
+  enabled: true
+  depth_hz: 20
+  annotation_hz: 20
+  queue_frames: 4
+  timeout_seconds: 30
+  source_manifest: protocol/manifests/collection/official_annotation_sources_v1.json
+runner:
+  default_variant: optimized_tf32
+  formal_variant: original_fp32
+  route_projection:
+    max_anchor_spacing_m: 10.0
+    max_shift_m: 1.0
+    max_segment_ratio: 5.0
+    min_detour_excess_m: 20.0
+  blocked_policy:
+    generic_game_seconds: 60
+    reviewed_cautious_game_seconds: 60
+    reviewed_fast_fail_game_seconds: 15
+    reviewed_fast_fail_min_speed_mps: 0.2
+    reviewed_family_manifest: protocol/manifests/stages/stage1/families/uniad_stage1_family_set_v1.json
+    reviewed_family_manifest_sha256: c0e1dd201bab8e251c9d53250f60608f5cfdbea16294fd32774cdd253aab4e0c
+    reviewed_fast_fail_families:
+    - HighwayExit
+runtime:
+  carla_port: 3719
+  traffic_manager_port: 8719
+  carla_gpu: 0
+  model_gpu: 1
+  timeout_seconds: 3000
+parallel:
+  max_workers: 4
+  defaults:
+    shadow: 2
+    uniad: 2
+    vad: 2
+    teacher: 4
+  startup_stagger_seconds: 8
+  tuples:
+  - worker_id: worker0
+    carla_port: 3719
+    traffic_manager_port: 8719
+    carla_gpu: 0
+    model_gpu: 0
+    display_num: 3819
+  - worker_id: worker1
+    carla_port: 3729
+    traffic_manager_port: 8729
+    carla_gpu: 1
+    model_gpu: 1
+    display_num: 3829
+  - worker_id: worker2
+    carla_port: 3739
+    traffic_manager_port: 8739
+    carla_gpu: 0
+    model_gpu: 0
+    display_num: 3839
+  - worker_id: worker3
+    carla_port: 3749
+    traffic_manager_port: 8749
+    carla_gpu: 1
+    model_gpu: 1
+    display_num: 3849
+profiles:
+  validation:
+    purpose: method_feasibility_validation
+    runtime_hz: 20
+    sensor_capture_hz: 20
+    heavy_hz: 10
+    pre_event_seconds: 3
+    post_event_seconds: 5
+    required_capabilities: []
+  stage1:
+    purpose: formal_stage1_pilot
+    runtime_hz: 20
+    sensor_capture_hz: 20
+    heavy_hz: 10
+    pre_event_seconds: 0
+    post_event_seconds: 2
+    required_capabilities:
+    - rgb
+    - ego_state
+    - actor_state
+    - traffic_control
+    - route_geometry
+    - teacher_shadow_control
+    - world_observer_index
+storage:
+  hard_disk_low_watermark_gb: 10
+  soft_disk_low_watermark_gb: 25
+  min_free_bytes: 10737418240
+  max_episode_gb: 8
+  max_stage1_pilot_gb: 50
+  max_writer_queue_mb: 256
+  writer_queue_limit: 64

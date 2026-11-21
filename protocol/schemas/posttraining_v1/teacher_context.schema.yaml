@@ -1,0 +1,27 @@
+# Canonical scorer replay input lives only in the safe numeric NPZ; JSONL is audit.
+schema_version: teacher_score_context_storage_v2
+audit_source_path: provenance/teacher_v4_score_source.jsonl
+live_sidecar_schema: teacher_v4_live_scores_v2
+canonical_replay_path_pattern: teacher_context/<agent_step:08d>.npz
+numeric_index_path: teacher_context_index_v1.parquet
+formats: [jsonl, npz, parquet_zstd]
+required_lossless_snapshot: [world_frame, carla_elapsed_seconds, privileged_state, scenario_context]
+scenario_context_required: [actors, route, traffic]
+numeric_view_required: [canonical_scorer_context_utf8, actor_count, time_offsets_s, route_centerline_xy, route_legal_half_width_m, route_expected_progress_m, traffic_signal_codes, traffic_stop_line_valid]
+numeric_view_actor_if_present: [actor_ids, forecast_xy, forecast_heading_rad, forecast_half_length_m, forecast_half_width_m]
+identity: scoring_context_sha256_is_sha256_of_canonical_scorer_context_utf8_bytes
+constraints:
+  teacher_and_student_same_frame_context_digest: true
+  scorer_context_is_trajectory_independent: true
+  scored_candidate_or_student_trajectory_is_never_in_context: true
+  scorer_context_is_trajectory_independent: true
+  scored_candidate_or_student_trajectory_is_never_in_context: true
+  candidate_proposal_inclusive_input_context_hash_is_separate: true
+  v1_immutable_exact_bytes_readable_only_with_sha_and_trajectory_exclusion: true
+  v1_immutable_exact_bytes_readable_only_with_sha_and_trajectory_exclusion: true
+  missing_or_tampered_npz_canonical_input_fails_scorer_replay: true
+  provenance_json_is_audit_only_not_training_or_scorer_replay_input: true
+  legacy_numeric_npz_without_exact_bytes_is_not_replay_ready: true
+  v1_legacy_sidecar_readable_but_not_rescorable: true
+  no_object_dtype_or_pickle: true
+  score_namespace_is_diagnostic_not_competition_v1: true

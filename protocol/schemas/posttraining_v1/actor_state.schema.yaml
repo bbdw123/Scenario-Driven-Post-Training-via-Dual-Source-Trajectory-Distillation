@@ -1,0 +1,47 @@
+# One long-table row per CARLA actor and world frame.
+schema_version: actor_state_stream_v1
+format: parquet
+compression: zstd
+frequency_hz: 20
+coordinate_frame: carla_world
+required: [world_frame, agent_step, carla_elapsed_seconds, actor_id, type_id, semantic_class, x, y, z, vel_x, vel_y, vel_z, bbox_extent_x, bbox_extent_y, bbox_extent_z]
+fields:
+  world_frame: integer  # CARLA world frame; never synthesized from agent_step
+  agent_step: integer
+  carla_elapsed_seconds: number  # authoritative simulator clock
+  actor_id: integer  # simulator actor.id, stable across frames
+  type_id: string
+  semantic_class: string
+  x: number
+  y: number
+  z: number
+  rot_roll: number
+  rot_pitch: number
+  rot_yaw: number
+  vel_x: number
+  vel_y: number
+  vel_z: number
+  acc_x: number
+  acc_y: number
+  acc_z: number
+  ang_x: number
+  ang_y: number
+  ang_z: number
+  bbox_extent_x: number
+  bbox_extent_y: number
+  bbox_extent_z: number
+  road_id: integer
+  lane_id: integer
+  section_id: integer
+  junction_id: integer
+  is_ego: boolean
+derivation_required_numeric: [x, y, z, vel_x, vel_y, vel_z, bbox_extent_x, bbox_extent_y, bbox_extent_z]
+constraints:
+  no_placeholder_gt: true
+  actor_id_must_be_simulator_id: true
+  raw_world_coordinates_only: true
+  out_of_range_or_despawned_actor_is_absent: true
+  absent_optional_fields_are_null_or_omitted: true
+  actor_derived_gt_fails_if_derivation_required_numeric_missing: true
+  duplicate_actor_id_per_world_frame_forbidden: true
+  supplied_actor_stream_requires_nonempty_actors: true

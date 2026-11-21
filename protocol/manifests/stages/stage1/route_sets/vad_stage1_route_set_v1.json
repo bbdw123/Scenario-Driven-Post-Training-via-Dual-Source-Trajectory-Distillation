@@ -1,0 +1,184 @@
+{
+  "capture_allowed": false,
+  "dataset": "b2d220",
+  "evaluator_namespace": "b2d_proxy",
+  "families": [
+    "ConstructionObstacle",
+    "CrossingBicycleFlow",
+    "VanillaNonSignalizedTurn",
+    "VehicleTurningRoute",
+    "ControlLoss"
+  ],
+  "family_count": 5,
+  "generator_version": "vad_family_prior_plus_fixed_b2d220_split_v1",
+  "model": "vad",
+  "note": "VAD public failure prior is diagnostic; local failure, Teacher and VAD runtime gates are required before collection/training.",
+  "pool_name": "vad_failure_prior",
+  "project_seed": 20260913,
+  "roles": {
+    "frozen_holdout": [
+      {
+        "route_id": "24795",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "frozen_holdout",
+        "town": "Town04"
+      },
+      {
+        "route_id": "3099",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2403",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2144",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24841",
+        "scenario_family": "ControlLoss",
+        "split_role": "frozen_holdout",
+        "town": "Town01"
+      }
+    ],
+    "iterative_validation": [
+      {
+        "route_id": "2513",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3086",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2397",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2943",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24784",
+        "scenario_family": "ControlLoss",
+        "split_role": "iterative_validation",
+        "town": "Town02"
+      }
+    ],
+    "train_seed": [
+      {
+        "route_id": "2509",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24367",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town06"
+      },
+      {
+        "route_id": "24785",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "route_id": "3090",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3093",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3100",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2390",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3178",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3890",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "3712",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "3708",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "3717",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "24340",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town10HD"
+      },
+      {
+        "route_id": "3561",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "26418",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town11"
+      }
+    ]
+  },
+  "schema_version": "vad_stage1_route_set_v1",
+  "source_sha256": {
+    "protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json": "9ddb82b8db66f28310d7ee4b2d2bebffc74a1c48ec62bed06a40d8b2aa8cfc9e",
+    "protocol/manifests/stages/stage1/families/vad_stage1_family_set_v1.json": "bce80667df828a478c2200fc1a8c3aa7c2ec7a3ba1c87fa322449532c52b498b"
+  },
+  "split_algorithm": "stable_hash_sort_v1",
+  "status": "candidate_prior_not_training_authorization",
+  "training_allowed": false
+}

@@ -1,0 +1,27 @@
+# One row for every canonical CARLA world frame; an observed empty set is not a missing observer.
+schema_version: world_observer_index_v1
+path: world_observer_index_v1.parquet
+format: parquet
+compression: zstd
+row_grain: one_row_per_timeline_frame
+required: [carla_world_frame, carla_elapsed_seconds, agent_step, actor_observation_valid, actor_count, actor_row_count, actor_coverage_scope, actor_coverage_radius_m, traffic_observation_valid, traffic_light_count, route_observation_valid]
+fields:
+  carla_world_frame: nonnegative_integer
+  carla_elapsed_seconds: finite_number
+  agent_step: nonnegative_integer
+  actor_observation_valid: boolean
+  actor_count: nullable_nonnegative_integer_excluding_ego
+  actor_row_count: nullable_nonnegative_integer_including_ego
+  actor_coverage_scope: all_carla_world_vehicle_walker
+  actor_coverage_radius_m: null_for_full_world_observer
+  traffic_observation_valid: boolean
+  traffic_light_count: nullable_nonnegative_integer
+  route_observation_valid: boolean
+constraints:
+  frame_step_time_exactly_match_timeline: true
+  valid_actor_observation_with_zero_actors_is_real_empty_frame: true
+  invalid_actor_observation_has_null_count: true
+  valid_traffic_observation_with_zero_lights_is_real_empty_frame: true
+  invalid_traffic_observation_has_null_count: true
+  no_synthetic_actor_sentinel: true
+  missing_world_frame_fails_finalize: true

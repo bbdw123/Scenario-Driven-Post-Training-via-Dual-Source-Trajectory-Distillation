@@ -1,0 +1,7 @@
+{
+  "manifest": "shared_canonical_holdout_v1",
+  "status": "planned",
+  "purpose": "Shared evaluation-only holdout for UniAD and VAD; not yet populated.",
+  "route_ids": [],
+  "training_allowed": false
+}

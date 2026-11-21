@@ -1,0 +1,37 @@
+# episode.json is validated by onsite_common.data_contract.raw.episode before finalize.
+schema_version: posttraining_v1
+format: json
+required: [identity, runtime, student, teacher, evaluator, code, schema]
+sections:
+  identity:
+    required: [episode_id, route_id, scenario_family, town, map, seed]
+    optional: [episode_role]
+  runtime:
+    required: [carla_version, map_version, runtime_frequency, capture_frequency, start_time, end_time]
+    optional: [capture_mode, source_metric_stream, sensor_stream, seed_provenance, applied_seeds_sha256]
+  student:
+    required: [model_name, checkpoint_logical_name, checkpoint_sha256, runner_variant, runner_manifest_sha256]
+  teacher:
+    required: [teacher_version]
+  evaluator:
+    required: [namespace, version]
+  code:
+    required: [root_git_commit, competition_commit, bench2drive_commit, bench2drivezoo_commit]
+  schema:
+    required: [posttraining_schema]
+    live_writer_fields: [schema_version, evaluator_namespace, generator_version]
+optional: [capture, privileged, run_identity, source_metric_sha256, control_authority]
+semantics:
+  posttraining_schema_value: posttraining_v1
+  old_episode_without_optional_fields_is_readable: true
+  raw_episode_never_overwritten: true
+new_live_additive:
+  runtime_map_reference: {map_name: string, opendrive_sha256: lowercase_sha256, carla_version: string, opendrive_asset: maps/<opendrive_sha256>.xodr}
+  provenance_world_observer:
+    legacy_full_v1: provenance/carla_world_observation_v1.jsonl.zst
+    compact_lossless_v2: provenance/carla_world_observation_v2.jsonl.zst
+  world_observation_v2_encoding: first_row_static_geometry_plus_dynamic_snapshot_then_lossless_deltas
+  provenance_teacher_context: provenance/teacher_v4_score_source.jsonl
+  native_replay_parity_is_derived_audit_only: true
+  world_observer_index_distinguishes_empty_from_missing_frames: true
+  legacy_raw_immutable_and_readable: true

@@ -1,0 +1,16 @@
+# Immutable finalize ledger; each listed file has a relative path, byte size and SHA-256.
+schema_version: posttraining_v1
+path: manifest.json
+format: json
+required: [schema_version, episode_id, status, files]
+fixed_values:
+  schema_version: posttraining_v1
+  status: complete
+file_entry_required: [file, size, sha256]
+constraints:
+  sha256_hex_characters: 64
+  manifest_lists_every_finalized_raw_file_except_itself: true
+  reject_unlisted_files: true
+  reject_duplicate_paths: true
+  verify_every_size_and_sha256_before_finalize: true
+  reject_existing_episode_id: true

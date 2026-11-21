@@ -1,0 +1,31 @@
+# One row per observed agent step; payload fields from the worker remain intact.
+schema_version: posttraining_v1
+path: timeline.parquet
+format: parquet
+compression: zstd
+nominal_frequency_hz: 20
+required: [agent_step, carla_elapsed_seconds]
+observed_optional: [timestamp_source, schema_version, evaluator_namespace, generator_version, state, control, plan, carla_world_frame, sensor_frame_ids, model_forward, student_prediction_source_step, heavy_capture_index, features]
+fields:
+  agent_step: integer
+  carla_elapsed_seconds: finite_number
+  carla_world_frame: nullable_integer
+  sensor_frame_ids: nullable_mapping_camera_to_world_frame
+  model_forward: nullable_boolean
+  student_prediction_source_step: nullable_integer
+  heavy_capture_index: nullable_integer
+  state: nullable_struct
+  control: nullable_struct
+  plan: nullable_list
+clock: carla_elapsed_seconds
+constraints:
+  monotonic_clock: true
+  world_frame_is_not_agent_step: true
+  heavy_capture_index_marks_ten_hz_heavy_score_frames_independent_of_sensor_tap: true
+  jpeg_presence_must_be_checked_at_rgb_step_directory: true
+  explicit_forward_sensor_alignment_required_for_temporal_replay: true
+  current_live_uniad_forward_hz: 20
+  current_heavy_rgb_capture_hz: 10
+  new_live_sensor_tap_captures_all_actual_forward_consumed_frames: true
+  exact_forward_refs_live_in_model_input_refs_v1: true
+  legacy_ten_hz_only_episode_is_not_exactly_replayable: true

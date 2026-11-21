@@ -1,0 +1,47 @@
+schema_version: frame_scores_v1
+path: frame_scores_v1.parquet
+format: parquet
+compression: zstd
+frequency: heavy_capture_only
+required:
+  - world_frame
+  - agent_step
+  - carla_elapsed_seconds
+  - trajectory_sha256
+  - score_total
+  - score_valid
+  - component_scores_json
+  - diagnostics_json
+  - hard_rejection_reason
+  - scorer_namespace
+  - scorer_version
+  - evaluator_namespace
+  - input_context_sha256
+  - trajectory_adapter_version
+constraints:
+  same_frame_as_heavy_capture: true
+  scorer_namespace_must_not_be_competition_v1: true
+  valid_score_requires_finite_total: true
+  valid_score_requires_finite_total_and_no_rejection: true
+  hard_constraint_violations_are_diagnostics_only: true
+  trajectory_and_context_sha256_required: true
+  scorer_diagnostics_must_be_strict_json: true
+semantics:
+  trajectory: previous full Teacher/M0 or current UniAD plan converted to the scorer frame
+  score: numeric qS value computed by the same pinned scorer as Teacher candidates
+  student_hard_constraint_policy: shared_components_v1; hard violations remain numeric diagnostics
+  official_competition_score: false
+  derived_only: true
+optional_additive_numeric_columns:
+  scoring_context_sha256: nullable_lowercase_sha256_shared_with_peer_table
+  proposal_config_sha256: nullable_lowercase_sha256_shared_with_peer_table
+  scorer_config_sha256: nullable_lowercase_sha256_shared_with_peer_table
+  score_safety: nullable_finite_score_number
+  score_comfort: nullable_finite_score_number
+  score_rule: nullable_finite_compliance_score_number
+  score_efficiency: nullable_finite_score_number
+  student_hard_constraint_reason: nullable_nonempty_string_preserved_from_raw_scorer
+  student_score_policy: shared_components_v1
+paired_score_contract:
+  frame_matches_teacher_candidate_context_and_config: true
+  score_dimensions_are_not_official_competition_v1_scores: true

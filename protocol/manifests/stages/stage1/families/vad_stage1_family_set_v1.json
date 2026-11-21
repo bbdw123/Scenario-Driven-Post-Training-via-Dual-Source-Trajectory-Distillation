@@ -1,0 +1,19 @@
+{
+  "schema_version": "vad_stage1_family_set_v1",
+  "status": "candidate_prior_not_training_authorization",
+  "evaluator_namespace": "b2d_proxy",
+  "generator_version": "public_failure_prior_v1",
+  "model": "vad",
+  "families": [
+    "ConstructionObstacle",
+    "CrossingBicycleFlow",
+    "VanillaNonSignalizedTurn",
+    "VehicleTurningRoute",
+    "ControlLoss"
+  ],
+  "split_manifest": "protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json",
+  "selection_note": "Top public evidence prior; local teacher validation required before training.",
+  "dataset": "b2d220",
+  "excluded_dataset": "b2d_v0.0.4_training_1100",
+  "project_seed": 20260913
+}

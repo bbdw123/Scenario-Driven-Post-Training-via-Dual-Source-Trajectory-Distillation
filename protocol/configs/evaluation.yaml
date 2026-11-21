@@ -1,0 +1,13 @@
+schema_version: onsite_evaluation_v1
+formal:
+  namespace: competition_v1
+  source: third_party/official_evaluation/competition_v1
+  require_official: true
+diagnostic:
+  closed_loop_namespace: b2d_proxy
+  teacher_candidate_namespace: teacher_candidate_proxy_v4
+profiles:
+  validation:
+    sequence: [seen]
+  stage1:
+    sequence: [seen, same_family_validation, fixed_regression, rotating_regression]

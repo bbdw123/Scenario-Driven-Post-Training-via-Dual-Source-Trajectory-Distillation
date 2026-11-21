@@ -1,0 +1,28 @@
+# Lossless online UniAD tick state, only on supervision capture v2 episodes.
+schema_version: model_input_state_v1
+path: model_input_state_v1.parquet
+format: parquet
+compression: zstd
+row_grain: one_actual_uniad_model_forward
+required_columns: [frame_id, timestamp, payload_json]
+required_payload: [frame_id, timestamp, sensor_frame_ids, gps, position_xy, speed_mps, compass, acceleration, angular_velocity, raw_imu, command_near, command_near_xy, unavailable_numeric_fields]
+semantics:
+  source: exact_uniad_online_tick_before_native_preprocessing
+  frame_join: model_input_refs_v1.carla_world_frame
+  six_sensor_frame_ids: must_equal_consumed_rgb_frame
+  numeric_transport: nonfinite_raw_imu_preserved_as_null_with_path_and_kind
+  old_supervision_v1_episodes: unchanged_without_this_stream
+  model_input_parity: requires_independent_online_vs_replay_numeric_fixture
+constraints:
+  all_consumed_forwards_required: true
+  duplicate_or_missing_frame_fails_finalize: true
+  no_neighbor_frame_fill: true
+  no_actor_state_substitution_for_new_episodes: true
+
+related_native_annotation:
+  capture_schema: official_supervision_capture_v2
+  frame_schema: supervision_frame_v2
+  candidate_rate_hz: 20
+  official_preprocess_rate_hz_per_phase: 10
+  merged_native_dataset_sample_interval: 10
+  empty_official_frame: unavailable_no_neighbor_substitution

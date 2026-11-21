@@ -1,0 +1,50 @@
+# Rebuildable diagnostic output; never written into immutable posttraining_v1 raw.
+schema_version: frame_score_assessment_v1
+format: parquet
+compression: zstd
+path_pattern: data/derived/<episode_id>/teacher_assessment/<scorer_namespace>/<scorer_version>/frame_scores.parquet
+row_identity: [episode_id, carla_world_frame, agent_step]
+required:
+  - episode_id
+  - agent_step
+  - carla_world_frame
+  - carla_elapsed_seconds
+  - student_trajectory_sha256
+  - student_coordinate_frame
+  - teacher_version
+  - generator_version
+  - evaluator_namespace
+  - scorer_namespace
+  - scorer_version
+  - scorer_available
+  - score_valid
+  - score_total
+  - component_scores_json
+  - unavailable_reason
+  - input_context_sha256
+fields:
+  episode_id: string
+  agent_step: integer
+  carla_world_frame: integer_or_null
+  carla_elapsed_seconds: number
+  student_trajectory_sha256: sha256_or_null
+  student_coordinate_frame: string
+  teacher_version: string
+  generator_version: string
+  evaluator_namespace: string
+  scorer_namespace: string
+  scorer_version: string
+  scorer_available: boolean
+  score_valid: boolean
+  score_total: number_or_null
+  component_scores_json: json_object_string_or_null
+  unavailable_reason: string_or_null
+  input_context_sha256: sha256_or_null
+constraints:
+  source_raw_immutable: true
+  one_row_per_scored_student_forward: true
+  no_v3_control_as_trajectory_score: true
+  no_proxy_as_competition_v1: true
+  missing_world_context_yields_null_total_with_reason: true
+  scorer_change_creates_new_derived_namespace: true
+  full_score_requires_same_frame_world_and_route_context: true

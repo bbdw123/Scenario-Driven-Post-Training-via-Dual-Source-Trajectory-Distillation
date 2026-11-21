@@ -1,0 +1,61 @@
+schema_version: onsite_teacher_v2
+selection:
+  version: teacher_v4_multimodal
+profiles:
+  teacher_v4_multimodal:
+    schema_version: teacher_v4_profile_v1
+    planning:
+      speed_limit_ratio: 0.60
+      junction_speed_mps: 8.0
+    generator:
+      schema_version: teacher_v4_generator_v1
+      candidate_count: 9
+      horizon_s: 3.0
+      dt_s: 0.1
+      max_acceleration_mps2: 2.5
+      max_deceleration_mps2: 5.0
+      minimum_trajectory_separation_m: 0.05
+      # Stable ordered policy registry; candidate_count selects the first 6..12.
+      policies:
+        - {name: yield_stop, target_speed_scale: 0.0, target_speed_increment_mps: 0.0, acceleration_mps2: 0.0, deceleration_mps2: 4.5}
+        - {name: yield_creep, target_speed_scale: 0.20, target_speed_increment_mps: 0.0, acceleration_mps2: 0.35, deceleration_mps2: 3.0}
+        - {name: cautious, target_speed_scale: 0.45, target_speed_increment_mps: 0.0, acceleration_mps2: 0.60, deceleration_mps2: 2.5}
+        - {name: nominal_slow, target_speed_scale: 0.70, target_speed_increment_mps: 0.0, acceleration_mps2: 0.90, deceleration_mps2: 2.0}
+        - {name: nominal, target_speed_scale: 1.00, target_speed_increment_mps: 0.0, acceleration_mps2: 1.20, deceleration_mps2: 2.0}
+        - {name: progress, target_speed_scale: 1.20, target_speed_increment_mps: 0.5, acceleration_mps2: 1.60, deceleration_mps2: 2.0}
+        - {name: brisk_progress, target_speed_scale: 1.30, target_speed_increment_mps: 1.0, acceleration_mps2: 1.80, deceleration_mps2: 2.0}
+        - {name: assertive_progress, target_speed_scale: 1.40, target_speed_increment_mps: 1.5, acceleration_mps2: 2.10, deceleration_mps2: 2.0}
+        - {name: max_progress, target_speed_scale: 1.50, target_speed_increment_mps: 2.0, acceleration_mps2: 2.40, deceleration_mps2: 2.0}
+        - {name: yield_mid, target_speed_scale: 0.30, target_speed_increment_mps: 0.0, acceleration_mps2: 0.45, deceleration_mps2: 2.7}
+        - {name: cruise_mid, target_speed_scale: 0.85, target_speed_increment_mps: 0.0, acceleration_mps2: 1.05, deceleration_mps2: 2.0}
+        - {name: progress_mid, target_speed_scale: 1.35, target_speed_increment_mps: 1.25, acceleration_mps2: 1.95, deceleration_mps2: 2.0}
+    scorer:
+      schema_version: teacher_v4_proxy_scorer_v4
+      namespace: teacher_candidate_proxy_v4
+      version: '4'
+      temporal:
+        horizon_s: 3.0
+        minimum_samples: 31
+        maximum_sample_interval_s: 0.1
+      geometry:
+        full_safety_clearance_m: 2.0
+        maximum_heading_error_rad: 0.35
+        speed_displacement_absolute_tolerance_m: 0.2
+        speed_displacement_relative_tolerance: 0.15
+      comfort:
+        mean_filter_radius: 2
+        penalty_per_exceedance_ratio: 20.0
+        thresholds:
+          longitudinal_acceleration_mps2: 3.0
+          longitudinal_jerk_mps3: 6.0
+          lateral_acceleration_mps2: 2.5
+          lateral_jerk_mps3: 1.0
+          yaw_rate_radps: 0.5
+      compliance:
+        speed_thresholds_mps: [20.0, 25.0]
+        speed_scores: [75.0, 50.0]
+      aggregate:
+        safety_weight: 0.5
+        comfort_weight: 0.25
+        compliance_weight: 0.25
+        efficiency_exponent: 0.5

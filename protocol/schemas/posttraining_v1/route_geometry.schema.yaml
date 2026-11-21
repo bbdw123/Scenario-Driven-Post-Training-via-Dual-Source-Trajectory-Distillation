@@ -1,0 +1,28 @@
+# One validated route polyline aligned across every array.
+schema_version: route_geometry_v1
+path: route_geometry_v1.npz
+format: npz
+compression: zip_deflate
+required_keys: [waypoint_xyz, waypoint_yaw, road_id, lane_id, command]
+shapes:
+  waypoint_xyz: [N, 3]
+  waypoint_yaw: [N]
+  road_id: [N]
+  lane_id: [N]
+  command: [N]
+constraints:
+  no_object_dtype: true
+  no_pickle: true
+  one_file_per_episode: true
+  finite_numeric_dtype_required: true
+  N_minimum: 2
+  capability_true_only_after_shape_validation: true
+notes:
+  - Current leaderboard metric stream does not supply route geometry; do not invent it from route ID.
+  - Map/version/hash provenance belongs in episode metadata when actually available.
+units:
+  waypoint_xyz: carla_world_meters
+  waypoint_yaw: carla_transform_degrees
+map_reference:
+  identity_in_episode_runtime: [map_name, opendrive_sha256, carla_version]
+  opendrive_bytes_not_repeated_per_episode: true
