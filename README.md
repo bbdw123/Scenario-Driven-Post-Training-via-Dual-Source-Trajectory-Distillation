@@ -35,6 +35,10 @@ The B2D220 gate is isolated from the existing `competition_v1` pool logic. It
 validates one native route against the frozen 220-route inventory, the native
 single-route result, the raw manifest and the nine-candidate label audit.
 
+The public Bench2Drive v0.0.4 UniAD and VAD aggregate scores are registered as
+the M0 baseline in `protocol/manifests/baselines/b2d220_public_m0_baseline_v1.json`.
+The project does not replace this public baseline with a local rerun.
+
 ```bash
 python scripts/posttraining/b2d220_pool_admission.py \
   --result-json PATH/route_result.json \

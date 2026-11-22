@@ -1,0 +1,25 @@
+{
+  "schema_version": "b2d_public_m0_baseline_v1",
+  "status": "registered_public_aggregate_only",
+  "benchmark": "Bench2Drive",
+  "benchmark_version": "0.0.4",
+  "route_source": {
+    "url": "https://github.com/Thinklab-SJTU/Bench2Drive/blob/0.0.4/leaderboard/data/bench2drive_0.0.4_val.xml",
+    "route_count": 220,
+    "sha256": "885debbc3d87f14351b521d8da0dc9d25fcee1f0d926ed1c92cc9ff62504ca45"
+  },
+  "models": {
+    "UniAD": {
+      "driving_score": 38.69,
+      "success_rate_percent": 19.09,
+      "source": "https://github.com/Thinklab-SJTU/Bench2Drive/blob/0.0.4/docs/v004_update.md"
+    },
+    "VAD": {
+      "driving_score": 38.65,
+      "success_rate_percent": 17.27,
+      "source": "https://github.com/Thinklab-SJTU/Bench2Drive/blob/0.0.4/docs/v004_update.md"
+    }
+  },
+  "route_level_scores": "unregistered",
+  "policy": "Use these public aggregates as M0. Do not replace them with a locally rerun M0 aggregate. Route-level training selection must use the official inventory and new train_seed collection protocol."
+}
