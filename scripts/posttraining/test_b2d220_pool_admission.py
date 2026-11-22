@@ -164,6 +164,16 @@ class B2D220PoolAdmissionTests(unittest.TestCase):
         self.assertIn("inventory_route_count_not_220", errors)
         self.assertIn("inventory_split_counts_invalid", errors)
 
+    def test_inventory_is_pinned_to_official_v004_xml(self):
+        self.assertEqual(self.inventory["schema_version"], "b2d220_official_v004_inventory_v2")
+        self.assertEqual(self.inventory["source"]["xml_sha256"], "885debbc3d87f14351b521d8da0dc9d25fcee1f0d926ed1c92cc9ff62504ca45")
+        self.assertEqual(self.inventory["inventory"]["family_count"], 42)
+        self.assertEqual(self.inventory["split_policy"]["targets"], {
+            "train_seed": 132,
+            "iterative_validation": 44,
+            "frozen_holdout": 44,
+        })
+
     def test_original_pool_and_evaluator_sources_are_present_and_unchanged(self):
         self.assertTrue(POOL_PATH.is_file())
         self.assertTrue(COMPETITION_PATH.is_file())

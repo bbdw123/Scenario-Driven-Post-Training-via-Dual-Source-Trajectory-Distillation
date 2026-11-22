@@ -6,7 +6,7 @@
 
 ## 路线划分
 
-官方 B2D220 inventory `protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json` 为 44 个场景族，每族 5 条路线。最终采用模型无关的固定 3/1/1 划分，项目种子为 `20260913`，算法为 `stable_hash_sort_v1`。对应的 canonical holdout manifest 目前仍是 planned，必须在 220 条路线身份和 M0 基线登记完成后填充，不能把空的 holdout manifest 当作已完成测试。B2D v0.0.4 的 1100 条训练 clip 是另一套数据来源，不能代替 220 条路线，也不能直接作为这套闭环采集入口。
+官方 B2D220 inventory `protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json` 以官方 Bench2Drive v0.0.4 XML 为唯一路线来源。该 XML 包含 220 条唯一路线，实际观察到 42 个场景类型，路线数量按场景类型不均衡。项目使用种子 `20260913` 对每个场景类型内的路线稳定排序，再通过全局配额得到 132 条 `train_seed`、44 条 `iterative_validation` 和 44 条 `frozen_holdout`。对应的 canonical holdout manifest 仍需在路线身份核对和公开 M0 基线登记后生成。B2D v0.0.4 的 1100 条训练 clip 是另一套数据来源，不能代替 220 条路线，也不能直接作为这套闭环采集入口。
 
 | 用途 | 路线数 | 是否采集教师纠正数据 | 是否参与训练 | 是否用于最终得分 |
 | --- | ---: | --- | --- | --- |
@@ -14,7 +14,7 @@
 | 验证集 `iterative_validation` | 44 | 禁止 | 禁止 | 用于选定训练轮数与配方 |
 | 测试集 `frozen_holdout` | 44 | 禁止 | 禁止 | 主结果 |
 
-每个场景族的 5 条路线按固定哈希顺序分配 3 条训练、1 条验证和 1 条冻结测试。所有相同场景族、Town、road identity 和天气变体必须按 canonical route identity 检查，不能跨集合复制。此前的 154/33/33 provisional manifest 只用于当前采集试验和候选排序，不作为论文主划分。VAD 与 UniAD 先共享这套路线归属，再分别用各自 M0 结果标注低分候选。
+每个场景类型内的路线按固定哈希顺序分层分配，再用确定性的全局配额校正得到 132/44/44。所有 Town、road identity、场景和天气字段必须按 canonical route identity 检查，不能跨集合复制。此前的 154/33/33 provisional manifest 和旧的 44 场景族 inventory 不作为论文主划分。VAD 与 UniAD 共享这套官方路线归属，公开官方汇总成绩作为 M0 基线，不用本地重跑替代公开登记。
 
 最终测试的主结论使用 44 条冻结路线，且每个场景族恰好一条。全部 220 条路线可以作为冻结模型的完整运行报告，但不能用完整运行结果反过来选择训练路线或调整超参数。这样得到的是固定 B2D220 内的 route-level holdout 泛化，不应表述为完整跨地图均衡泛化。
 

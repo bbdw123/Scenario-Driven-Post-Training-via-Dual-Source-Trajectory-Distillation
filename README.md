@@ -15,7 +15,7 @@ This private repository contains the source code and protocol definitions for sc
 
 Raw sensor episodes, camera data, model checkpoints, caches, full experiment logs, server state, private keys and external vendor trees are intentionally excluded. Obtain those through the project's approved storage and provenance manifests.
 
-The B2D220 protocol uses a model-independent 3/1/1 split over 44 scenario families. Train, validation and frozen holdout route identities must be populated from the canonical inventory before collection.
+The B2D220 protocol uses the official Bench2Drive v0.0.4 route XML as its only route source. The XML contains 220 unique routes and 42 observed scenario types. The canonical inventory applies a deterministic family-stratified allocation with global targets of 132 `train_seed`, 44 `iterative_validation` and 44 `frozen_holdout` routes. Train, validation and frozen holdout identities must be populated from this inventory before collection.
 
 ## Training entrypoint
 

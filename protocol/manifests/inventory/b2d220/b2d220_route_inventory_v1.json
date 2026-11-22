@@ -1,1464 +1,1913 @@
 {
-  "schema_version": "shared_b2d220_split_v1",
+  "schema_version": "b2d220_official_v004_inventory_v2",
   "dataset": "b2d220",
-  "project_seed": 20260913,
-  "algorithm_version": "stable_hash_sort_v1",
+  "source": {
+    "kind": "official_bench2drive_xml",
+    "version": "0.0.4",
+    "url": "https://github.com/Thinklab-SJTU/Bench2Drive/blob/0.0.4/leaderboard/data/bench2drive_0.0.4_val.xml",
+    "xml_sha256": "885debbc3d87f14351b521d8da0dc9d25fcee1f0d926ed1c92cc9ff62504ca45"
+  },
+  "split_policy": {
+    "name": "official_xml_family_stratified_global_quota_v1",
+    "seed": 20260913,
+    "targets": {
+      "train_seed": 132,
+      "iterative_validation": 44,
+      "frozen_holdout": 44
+    },
+    "family_count_observed": 42,
+    "family_quota_adjustment": "largest_remainder_60_20_20_then_deterministic_global_correction"
+  },
   "inventory": {
     "total_routes": 220,
-    "family_count": 44,
+    "family_count": 42,
     "family_route_counts": {
-      "Accident": 5,
-      "AccidentTwoWays": 5,
-      "BlockedIntersection": 5,
-      "ConstructionObstacle": 5,
-      "ConstructionObstacleTwoWays": 5,
-      "ControlLoss": 5,
-      "CrossingBicycleFlow": 5,
-      "DynamicObjectCrossing": 5,
-      "EnterActorFlow": 5,
-      "HardBreakRoute": 5,
-      "HazardAtSideLane": 5,
-      "HazardAtSideLaneTwoWays": 5,
-      "HighwayCutIn": 5,
-      "HighwayExit": 5,
-      "InterurbanActorFlow": 5,
-      "InterurbanAdvancedActorFlow": 5,
-      "InvadingTurn": 5,
-      "MergerIntoSlowTraffic": 5,
-      "MergerIntoSlowTrafficV2": 5,
-      "NonSignalizedJunctionLeftTurn": 5,
-      "NonSignalizedJunctionLeftTurnEnterFlow": 5,
-      "NonSignalizedJunctionRightTurn": 5,
-      "OppositeVehicleRunningRedLight": 5,
+      "Accident": 8,
+      "AccidentTwoWays": 8,
+      "BlockedIntersection": 3,
+      "ConstructionObstacle": 12,
+      "ConstructionObstacleTwoWays": 11,
+      "ControlLoss": 9,
+      "CrossingBicycleFlow": 4,
+      "DynamicObjectCrossing": 10,
+      "EnterActorFlow": 3,
+      "HardBreakRoute": 3,
+      "HazardAtSideLane": 3,
+      "HazardAtSideLaneTwoWays": 7,
+      "HighwayCutIn": 4,
+      "InterurbanActorFlow": 4,
+      "InvadingTurn": 3,
+      "MergerIntoSlowTraffic": 2,
+      "MergerIntoSlowTrafficV2": 7,
+      "NonSignalizedJunctionLeftTurn": 10,
+      "NonSignalizedJunctionLeftTurnEnterFlow": 1,
+      "NonSignalizedJunctionRightTurn": 1,
+      "OppositeVehicleRunningRedLight": 1,
       "OppositeVehicleTakingPriority": 5,
-      "ParkedObstacle": 5,
-      "ParkedObstacleTwoWays": 5,
-      "ParkingCrossingPedestrian": 5,
-      "ParkingCutIn": 5,
-      "ParkingExit": 5,
-      "PedestrianCrossing": 5,
-      "SequentialLaneChange": 5,
-      "SignalizedJunctionLeftTurn": 5,
-      "SignalizedJunctionLeftTurnEnterFlow": 5,
-      "SignalizedJunctionRightTurn": 5,
+      "ParkedObstacle": 4,
+      "ParkedObstacleTwoWays": 8,
+      "ParkingCrossingPedestrian": 2,
+      "ParkingCutIn": 3,
+      "ParkingExit": 7,
+      "PedestrianCrossing": 2,
+      "SequentialLaneChange": 3,
+      "SignalizedJunctionLeftTurn": 9,
+      "SignalizedJunctionLeftTurnEnterFlow": 6,
+      "SignalizedJunctionRightTurn": 3,
       "StaticCutIn": 5,
-      "T_Junction": 5,
-      "VanillaNonSignalizedTurn": 5,
-      "VanillaNonSignalizedTurnEncounterStopsign": 5,
-      "VanillaSignalizedTurnEncounterGreenLight": 5,
-      "VanillaSignalizedTurnEncounterRedLight": 5,
-      "VehicleOpensDoorTwoWays": 5,
+      "T_Junction": 8,
+      "VanillaNonSignalizedTurn": 8,
+      "VanillaNonSignalizedTurnEncounterStopsign": 1,
+      "VanillaSignalizedTurnEncounterGreenLight": 3,
+      "VanillaSignalizedTurnEncounterRedLight": 4,
+      "VehicleOpensDoorTwoWays": 8,
       "VehicleTurningRoute": 5,
-      "VehicleTurningRoutePedestrian": 5,
-      "YieldToEmergencyVehicle": 5
+      "VehicleTurningRoutePedestrian": 9,
+      "YieldToEmergencyVehicle": 3
     },
     "families": {
       "Accident": [
         {
-          "route_id": "24240",
+          "route_id": "25215",
+          "road_id": 258,
+          "town": "Town15",
           "scenario_family": "Accident",
-          "town": "Town10HD",
-          "weather": null
+          "scenario_name": "Accident_1",
+          "xml_index": 46
         },
         {
-          "route_id": "24816",
+          "route_id": "25169",
+          "road_id": 37,
+          "town": "Town05",
           "scenario_family": "Accident",
+          "scenario_name": "Accident_1",
+          "xml_index": 103
+        },
+        {
+          "route_id": "24906",
+          "road_id": 65,
           "town": "Town03",
-          "weather": null
+          "scenario_family": "Accident",
+          "scenario_name": "Accident_1",
+          "xml_index": 206
         },
         {
-          "route_id": "2534",
-          "scenario_family": "Accident",
+          "route_id": "19359",
+          "road_id": 955,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "Accident",
+          "scenario_name": "Accident_1",
+          "xml_index": 98
         },
         {
-          "route_id": "2539",
-          "scenario_family": "Accident",
+          "route_id": "19186",
+          "road_id": 53,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "Accident",
+          "scenario_name": "Accident_1",
+          "xml_index": 62
         },
         {
-          "route_id": "3307",
+          "route_id": "19324",
+          "road_id": 261,
+          "town": "Town12",
           "scenario_family": "Accident",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "Accident_1",
+          "xml_index": 52
+        },
+        {
+          "route_id": "18907",
+          "road_id": 322,
+          "town": "Town12",
+          "scenario_family": "Accident",
+          "scenario_name": "Accident_1",
+          "xml_index": 164
+        },
+        {
+          "route_id": "19207",
+          "road_id": 448,
+          "town": "Town12",
+          "scenario_family": "Accident",
+          "scenario_name": "Accident_1",
+          "xml_index": 198
         }
       ],
       "AccidentTwoWays": [
         {
-          "route_id": "1852",
-          "scenario_family": "AccidentTwoWays",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "25845",
-          "scenario_family": "AccidentTwoWays",
-          "town": "Town15",
-          "weather": null
-        },
-        {
-          "route_id": "25857",
-          "scenario_family": "AccidentTwoWays",
-          "town": "Town05",
-          "weather": null
-        },
-        {
-          "route_id": "2643",
-          "scenario_family": "AccidentTwoWays",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3410",
-          "scenario_family": "AccidentTwoWays",
+          "route_id": "30596",
+          "road_id": 636,
           "town": "Town13",
-          "weather": null
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 143
+        },
+        {
+          "route_id": "31100",
+          "road_id": 991,
+          "town": "Town13",
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 80
+        },
+        {
+          "route_id": "30691",
+          "road_id": 950,
+          "town": "Town13",
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 134
+        },
+        {
+          "route_id": "30939",
+          "road_id": 612,
+          "town": "Town13",
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 86
+        },
+        {
+          "route_id": "25727",
+          "road_id": 46,
+          "town": "Town04",
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 197
+        },
+        {
+          "route_id": "25783",
+          "road_id": 39,
+          "town": "Town04",
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 19
+        },
+        {
+          "route_id": "31124",
+          "road_id": 1215,
+          "town": "Town13",
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 215
+        },
+        {
+          "route_id": "31045",
+          "road_id": 896,
+          "town": "Town13",
+          "scenario_family": "AccidentTwoWays",
+          "scenario_name": "AccidentTwoWays_1",
+          "xml_index": 29
         }
       ],
       "BlockedIntersection": [
         {
-          "route_id": "2204",
-          "scenario_family": "BlockedIntersection",
+          "route_id": "12791",
+          "road_id": 521,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "BlockedIntersection",
+          "scenario_name": "BlockedIntersection_1",
+          "xml_index": 61
         },
         {
-          "route_id": "2215",
-          "scenario_family": "BlockedIntersection",
+          "route_id": "12933",
+          "road_id": 1028,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "BlockedIntersection",
+          "scenario_name": "BlockedIntersection_1",
+          "xml_index": 67
         },
         {
-          "route_id": "27494",
-          "scenario_family": "BlockedIntersection",
-          "town": "Town04",
-          "weather": null
-        },
-        {
-          "route_id": "27532",
-          "scenario_family": "BlockedIntersection",
-          "town": "Town11",
-          "weather": null
-        },
-        {
-          "route_id": "2989",
-          "scenario_family": "BlockedIntersection",
+          "route_id": "13231",
+          "road_id": 1096,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "BlockedIntersection",
+          "scenario_name": "BlockedIntersection_1",
+          "xml_index": 94
         }
       ],
       "ConstructionObstacle": [
         {
-          "route_id": "24367",
+          "route_id": "18647",
+          "road_id": 692,
+          "town": "Town12",
           "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 144
+        },
+        {
+          "route_id": "18551",
+          "road_id": 837,
+          "town": "Town12",
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 153
+        },
+        {
+          "route_id": "24497",
+          "road_id": 48,
           "town": "Town06",
-          "weather": null
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 47
         },
         {
-          "route_id": "24785",
+          "route_id": "24622",
+          "road_id": 27,
+          "town": "Town11",
           "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 174
+        },
+        {
+          "route_id": "24955",
+          "road_id": 45,
           "town": "Town04",
-          "weather": null
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 213
         },
         {
-          "route_id": "24795",
-          "scenario_family": "ConstructionObstacle",
-          "town": "Town04",
-          "weather": null
-        },
-        {
-          "route_id": "2509",
-          "scenario_family": "ConstructionObstacle",
+          "route_id": "18777",
+          "road_id": 218,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 116
         },
         {
-          "route_id": "2513",
-          "scenario_family": "ConstructionObstacle",
+          "route_id": "18543",
+          "road_id": 135,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 154
+        },
+        {
+          "route_id": "18868",
+          "road_id": 794,
+          "town": "Town12",
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 70
+        },
+        {
+          "route_id": "2520",
+          "road_id": 110,
+          "town": "Town12",
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 30
+        },
+        {
+          "route_id": "18857",
+          "road_id": 738,
+          "town": "Town12",
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 166
+        },
+        {
+          "route_id": "18512",
+          "road_id": 1127,
+          "town": "Town12",
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 92
+        },
+        {
+          "route_id": "18490",
+          "road_id": 957,
+          "town": "Town12",
+          "scenario_family": "ConstructionObstacle",
+          "scenario_name": "ConstructionObstacle_1",
+          "xml_index": 171
         }
       ],
       "ConstructionObstacleTwoWays": [
         {
-          "route_id": "1825",
+          "route_id": "30202",
+          "road_id": 335,
+          "town": "Town13",
           "scenario_family": "ConstructionObstacleTwoWays",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 73
         },
         {
-          "route_id": "1833",
+          "route_id": "30313",
+          "road_id": 898,
+          "town": "Town13",
           "scenario_family": "ConstructionObstacleTwoWays",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 148
         },
         {
-          "route_id": "20920",
+          "route_id": "29770",
+          "road_id": 542,
+          "town": "Town13",
           "scenario_family": "ConstructionObstacleTwoWays",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 32
         },
         {
-          "route_id": "25424",
+          "route_id": "2614",
+          "road_id": 828,
+          "town": "Town12",
           "scenario_family": "ConstructionObstacleTwoWays",
-          "town": "Town11",
-          "weather": null
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 139
         },
         {
-          "route_id": "2606",
+          "route_id": "29893",
+          "road_id": 1287,
+          "town": "Town13",
           "scenario_family": "ConstructionObstacleTwoWays",
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 18
+        },
+        {
+          "route_id": "29538",
+          "road_id": 1193,
+          "town": "Town13",
+          "scenario_family": "ConstructionObstacleTwoWays",
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 74
+        },
+        {
+          "route_id": "2608",
+          "road_id": 456,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ConstructionObstacleTwoWays",
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 34
+        },
+        {
+          "route_id": "30283",
+          "road_id": 653,
+          "town": "Town13",
+          "scenario_family": "ConstructionObstacleTwoWays",
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 163
+        },
+        {
+          "route_id": "30008",
+          "road_id": 93,
+          "town": "Town13",
+          "scenario_family": "ConstructionObstacleTwoWays",
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 186
+        },
+        {
+          "route_id": "29629",
+          "road_id": 377,
+          "town": "Town13",
+          "scenario_family": "ConstructionObstacleTwoWays",
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 152
+        },
+        {
+          "route_id": "29856",
+          "road_id": 635,
+          "town": "Town13",
+          "scenario_family": "ConstructionObstacleTwoWays",
+          "scenario_name": "ConstructionObstacleTwoWays_1",
+          "xml_index": 173
         }
       ],
       "ControlLoss": [
         {
-          "route_id": "24340",
+          "route_id": "23469",
+          "road_id": 18,
+          "town": "Town12",
           "scenario_family": "ControlLoss",
-          "town": "Town10HD",
-          "weather": null
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 179
         },
         {
-          "route_id": "24784",
+          "route_id": "23470",
+          "road_id": 834,
+          "town": "Town12",
           "scenario_family": "ControlLoss",
-          "town": "Town02",
-          "weather": null
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 6
         },
         {
-          "route_id": "24841",
+          "route_id": "23199",
+          "road_id": 732,
+          "town": "Town12",
           "scenario_family": "ControlLoss",
-          "town": "Town01",
-          "weather": null
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 169
         },
         {
-          "route_id": "26418",
-          "scenario_family": "ControlLoss",
-          "town": "Town11",
-          "weather": null
-        },
-        {
-          "route_id": "3561",
-          "scenario_family": "ControlLoss",
+          "route_id": "33202",
+          "road_id": 1125,
           "town": "Town13",
-          "weather": null
+          "scenario_family": "ControlLoss",
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 68
+        },
+        {
+          "route_id": "23299",
+          "road_id": 988,
+          "town": "Town12",
+          "scenario_family": "ControlLoss",
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 118
+        },
+        {
+          "route_id": "24758",
+          "road_id": 21,
+          "town": "Town07",
+          "scenario_family": "ControlLoss",
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 182
+        },
+        {
+          "route_id": "26723",
+          "road_id": 18,
+          "town": "Town15",
+          "scenario_family": "ControlLoss",
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 99
+        },
+        {
+          "route_id": "32517",
+          "road_id": 613,
+          "town": "Town13",
+          "scenario_family": "ControlLoss",
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 88
+        },
+        {
+          "route_id": "23604",
+          "road_id": 304,
+          "town": "Town12",
+          "scenario_family": "ControlLoss",
+          "scenario_name": "ControlLoss_1",
+          "xml_index": 216
         }
       ],
       "CrossingBicycleFlow": [
         {
-          "route_id": "3086",
-          "scenario_family": "CrossingBicycleFlow",
+          "route_id": "35418",
+          "road_id": 675,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "CrossingBicycleFlow",
+          "scenario_name": "CrossingBicycleFlow_1",
+          "xml_index": 79
         },
         {
-          "route_id": "3090",
-          "scenario_family": "CrossingBicycleFlow",
+          "route_id": "35623",
+          "road_id": 417,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "CrossingBicycleFlow",
+          "scenario_name": "CrossingBicycleFlow_1",
+          "xml_index": 207
         },
         {
-          "route_id": "3093",
-          "scenario_family": "CrossingBicycleFlow",
+          "route_id": "35907",
+          "road_id": 675,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "CrossingBicycleFlow",
+          "scenario_name": "CrossingBicycleFlow_1",
+          "xml_index": 189
         },
         {
-          "route_id": "3099",
-          "scenario_family": "CrossingBicycleFlow",
+          "route_id": "36360",
+          "road_id": 940,
           "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3100",
           "scenario_family": "CrossingBicycleFlow",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "CrossingBicycleFlow_1",
+          "xml_index": 42
         }
       ],
       "DynamicObjectCrossing": [
         {
-          "route_id": "17752",
-          "scenario_family": "DynamicObjectCrossing",
+          "route_id": "18160",
+          "road_id": 50,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "DynamicObjectCrossing",
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 161
         },
         {
-          "route_id": "24211",
+          "route_id": "17965",
+          "road_id": 25,
+          "town": "Town12",
           "scenario_family": "DynamicObjectCrossing",
-          "town": "Town01",
-          "weather": null
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 158
         },
         {
-          "route_id": "24224",
+          "route_id": "2460",
+          "road_id": 757,
+          "town": "Town12",
           "scenario_family": "DynamicObjectCrossing",
-          "town": "Town02",
-          "weather": null
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 192
         },
         {
-          "route_id": "24252",
+          "route_id": "18174",
+          "road_id": 716,
+          "town": "Town12",
           "scenario_family": "DynamicObjectCrossing",
-          "town": "Town11",
-          "weather": null
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 58
         },
         {
-          "route_id": "24333",
+          "route_id": "17749",
+          "road_id": 282,
+          "town": "Town12",
           "scenario_family": "DynamicObjectCrossing",
-          "town": "Town15",
-          "weather": null
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 13
+        },
+        {
+          "route_id": "17853",
+          "road_id": 582,
+          "town": "Town12",
+          "scenario_family": "DynamicObjectCrossing",
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 210
+        },
+        {
+          "route_id": "17892",
+          "road_id": 190,
+          "town": "Town12",
+          "scenario_family": "DynamicObjectCrossing",
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 114
+        },
+        {
+          "route_id": "17921",
+          "road_id": 664,
+          "town": "Town12",
+          "scenario_family": "DynamicObjectCrossing",
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 113
+        },
+        {
+          "route_id": "18027",
+          "road_id": 745,
+          "town": "Town12",
+          "scenario_family": "DynamicObjectCrossing",
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 187
+        },
+        {
+          "route_id": "18073",
+          "road_id": 191,
+          "town": "Town12",
+          "scenario_family": "DynamicObjectCrossing",
+          "scenario_name": "DynamicObjectCrossing_1",
+          "xml_index": 16
         }
       ],
       "EnterActorFlow": [
         {
-          "route_id": "11715",
-          "scenario_family": "EnterActorFlow",
+          "route_id": "11658",
+          "road_id": 967,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "EnterActorFlow",
+          "scenario_name": "EnterActorFlow_1",
+          "xml_index": 11
         },
         {
-          "route_id": "11755",
-          "scenario_family": "EnterActorFlow",
+          "route_id": "11738",
+          "road_id": 521,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "EnterActorFlow",
+          "scenario_name": "EnterActorFlow_1",
+          "xml_index": 203
         },
         {
-          "route_id": "2201",
+          "route_id": "27392",
+          "road_id": 200,
+          "town": "Town11",
           "scenario_family": "EnterActorFlow",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "27506",
-          "scenario_family": "EnterActorFlow",
-          "town": "Town05",
-          "weather": null
-        },
-        {
-          "route_id": "3749",
-          "scenario_family": "EnterActorFlow",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "EnterActorFlow_1",
+          "xml_index": 48
         }
       ],
       "HardBreakRoute": [
         {
-          "route_id": "24330",
-          "scenario_family": "HardBreakRoute",
-          "town": "Town10HD",
-          "weather": null
-        },
-        {
-          "route_id": "24781",
-          "scenario_family": "HardBreakRoute",
+          "route_id": "24721",
+          "road_id": 6,
           "town": "Town01",
-          "weather": null
+          "scenario_family": "HardBreakRoute",
+          "scenario_name": "HardBreakRoute_1",
+          "xml_index": 26
         },
         {
-          "route_id": "26406",
+          "route_id": "22983",
+          "road_id": 805,
+          "town": "Town12",
           "scenario_family": "HardBreakRoute",
-          "town": "Town04",
-          "weather": null
+          "scenario_name": "HardBreakRoute_1",
+          "xml_index": 5
         },
         {
-          "route_id": "26456",
+          "route_id": "22651",
+          "road_id": 957,
+          "town": "Town12",
           "scenario_family": "HardBreakRoute",
-          "town": "Town03",
-          "weather": null
-        },
-        {
-          "route_id": "3540",
-          "scenario_family": "HardBreakRoute",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "HardBreakRoute_1",
+          "xml_index": 55
         }
       ],
       "HazardAtSideLane": [
         {
-          "route_id": "1790",
+          "route_id": "29183",
+          "road_id": 102,
+          "town": "Town13",
           "scenario_family": "HazardAtSideLane",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "HazardAtSideLane_1",
+          "xml_index": 53
         },
         {
-          "route_id": "1792",
+          "route_id": "28387",
+          "road_id": 185,
+          "town": "Town13",
           "scenario_family": "HazardAtSideLane",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "HazardAtSideLane_1",
+          "xml_index": 24
         },
         {
-          "route_id": "25300",
+          "route_id": "29073",
+          "road_id": 1336,
+          "town": "Town13",
           "scenario_family": "HazardAtSideLane",
-          "town": "Town04",
-          "weather": null
-        },
-        {
-          "route_id": "25381",
-          "scenario_family": "HazardAtSideLane",
-          "town": "Town05",
-          "weather": null
-        },
-        {
-          "route_id": "25439",
-          "scenario_family": "HazardAtSideLane",
-          "town": "Town15",
-          "weather": null
+          "scenario_name": "HazardAtSideLane_1",
+          "xml_index": 112
         }
       ],
       "HazardAtSideLaneTwoWays": [
         {
-          "route_id": "24258",
+          "route_id": "20999",
+          "road_id": 634,
+          "town": "Town12",
           "scenario_family": "HazardAtSideLaneTwoWays",
-          "town": "Town07",
-          "weather": null
+          "scenario_name": "HazardAtSideLaneTwoWays_1",
+          "xml_index": 185
         },
         {
-          "route_id": "25854",
+          "route_id": "25613",
+          "road_id": 195,
+          "town": "Town11",
           "scenario_family": "HazardAtSideLaneTwoWays",
-          "town": "Town03",
-          "weather": null
+          "scenario_name": "HazardAtSideLaneTwoWays_1",
+          "xml_index": 64
         },
         {
-          "route_id": "25951",
+          "route_id": "21411",
+          "road_id": 718,
+          "town": "Town12",
           "scenario_family": "HazardAtSideLaneTwoWays",
-          "town": "Town04",
-          "weather": null
+          "scenario_name": "HazardAtSideLaneTwoWays_1",
+          "xml_index": 167
         },
         {
-          "route_id": "25955",
+          "route_id": "21037",
+          "road_id": 732,
+          "town": "Town12",
           "scenario_family": "HazardAtSideLaneTwoWays",
-          "town": "Town05",
-          "weather": null
+          "scenario_name": "HazardAtSideLaneTwoWays_1",
+          "xml_index": 20
         },
         {
-          "route_id": "3436",
+          "route_id": "21009",
+          "road_id": 16,
+          "town": "Town12",
           "scenario_family": "HazardAtSideLaneTwoWays",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "HazardAtSideLaneTwoWays_1",
+          "xml_index": 133
+        },
+        {
+          "route_id": "21188",
+          "road_id": 370,
+          "town": "Town12",
+          "scenario_family": "HazardAtSideLaneTwoWays",
+          "scenario_name": "HazardAtSideLaneTwoWays_1",
+          "xml_index": 101
+        },
+        {
+          "route_id": "21102",
+          "road_id": 154,
+          "town": "Town12",
+          "scenario_family": "HazardAtSideLaneTwoWays",
+          "scenario_name": "HazardAtSideLaneTwoWays_1",
+          "xml_index": 170
         }
       ],
       "HighwayCutIn": [
         {
-          "route_id": "2286",
-          "scenario_family": "HighwayCutIn",
+          "route_id": "2299",
+          "road_id": null,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "HighwayCutIn",
+          "scenario_name": "HighwayCutIn_1",
+          "xml_index": 75
         },
         {
-          "route_id": "3072",
-          "scenario_family": "HighwayCutIn",
+          "route_id": "23842",
+          "road_id": 388,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "HighwayCutIn",
+          "scenario_name": "HighwayCutIn_1",
+          "xml_index": 60
         },
         {
-          "route_id": "3074",
-          "scenario_family": "HighwayCutIn",
+          "route_id": "23697",
+          "road_id": 798,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "HighwayCutIn",
+          "scenario_name": "HighwayCutIn_1",
+          "xml_index": 110
         },
         {
-          "route_id": "3080",
-          "scenario_family": "HighwayCutIn",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3813",
-          "scenario_family": "HighwayCutIn",
+          "route_id": "3816",
+          "road_id": 1165,
           "town": "Town13",
-          "weather": null
-        }
-      ],
-      "HighwayExit": [
-        {
-          "route_id": "23658",
-          "scenario_family": "HighwayExit",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "23659",
-          "scenario_family": "HighwayExit",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "23670",
-          "scenario_family": "HighwayExit",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "23687",
-          "scenario_family": "HighwayExit",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "24041",
-          "scenario_family": "HighwayExit",
-          "town": "Town13",
-          "weather": null
+          "scenario_family": "HighwayCutIn",
+          "scenario_name": "HighwayCutIn_1",
+          "xml_index": 37
         }
       ],
       "InterurbanActorFlow": [
         {
-          "route_id": "23901",
+          "route_id": "4",
+          "road_id": null,
+          "town": "Town12",
           "scenario_family": "InterurbanActorFlow",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "InterurbanActorFlow_1",
+          "xml_index": 135
         },
         {
-          "route_id": "23910",
+          "route_id": "24",
+          "road_id": null,
+          "town": "Town12",
           "scenario_family": "InterurbanActorFlow",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "InterurbanActorFlow_1",
+          "xml_index": 137
         },
         {
-          "route_id": "23918",
+          "route_id": "28",
+          "road_id": null,
+          "town": "Town12",
           "scenario_family": "InterurbanActorFlow",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "InterurbanActorFlow_1",
+          "xml_index": 138
         },
         {
-          "route_id": "23930",
+          "route_id": "12",
+          "road_id": null,
+          "town": "Town12",
           "scenario_family": "InterurbanActorFlow",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "24098",
-          "scenario_family": "InterurbanActorFlow",
-          "town": "Town12",
-          "weather": null
-        }
-      ],
-      "InterurbanAdvancedActorFlow": [
-        {
-          "route_id": "23695",
-          "scenario_family": "InterurbanAdvancedActorFlow",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "23700",
-          "scenario_family": "InterurbanAdvancedActorFlow",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "23708",
-          "scenario_family": "InterurbanAdvancedActorFlow",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "24071",
-          "scenario_family": "InterurbanAdvancedActorFlow",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "24078",
-          "scenario_family": "InterurbanAdvancedActorFlow",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "InterurbanActorFlow_1",
+          "xml_index": 136
         }
       ],
       "InvadingTurn": [
         {
-          "route_id": "2790",
-          "scenario_family": "InvadingTurn",
+          "route_id": "2797",
+          "road_id": 1085,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "InvadingTurn",
+          "scenario_name": "InvadingTurn_1",
+          "xml_index": 43
         },
         {
-          "route_id": "2802",
-          "scenario_family": "InvadingTurn",
+          "route_id": "2787",
+          "road_id": 156,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "InvadingTurn",
+          "scenario_name": "InvadingTurn_1",
+          "xml_index": 83
         },
         {
-          "route_id": "3564",
+          "route_id": "26828",
+          "road_id": 82,
+          "town": "Town15",
           "scenario_family": "InvadingTurn",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3572",
-          "scenario_family": "InvadingTurn",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3575",
-          "scenario_family": "InvadingTurn",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "InvadingTurn_1",
+          "xml_index": 10
         }
       ],
       "MergerIntoSlowTraffic": [
         {
-          "route_id": "2273",
+          "route_id": "26023",
+          "road_id": 32,
+          "town": "Town06",
           "scenario_family": "MergerIntoSlowTraffic",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "MergerIntoSlowTraffic_1",
+          "xml_index": 93
         },
         {
-          "route_id": "2283",
-          "scenario_family": "MergerIntoSlowTraffic",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3048",
-          "scenario_family": "MergerIntoSlowTraffic",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3785",
-          "scenario_family": "MergerIntoSlowTraffic",
+          "route_id": "24151",
+          "road_id": 488,
           "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3800",
           "scenario_family": "MergerIntoSlowTraffic",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "MergerIntoSlowTraffic_1",
+          "xml_index": 120
         }
       ],
       "MergerIntoSlowTrafficV2": [
         {
-          "route_id": "23771",
-          "scenario_family": "MergerIntoSlowTrafficV2",
+          "route_id": "24162",
+          "road_id": 886,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "MergerIntoSlowTrafficV2",
+          "scenario_name": "MergerIntoSlowTrafficV2_1",
+          "xml_index": 121
         },
         {
-          "route_id": "24092",
-          "scenario_family": "MergerIntoSlowTrafficV2",
+          "route_id": "24099",
+          "road_id": 1165,
           "town": "Town13",
-          "weather": null
+          "scenario_family": "MergerIntoSlowTrafficV2",
+          "scenario_name": "MergerIntoSlowTrafficV2_1",
+          "xml_index": 160
         },
         {
-          "route_id": "26394",
+          "route_id": "37391",
+          "road_id": 1411,
+          "town": "Town13",
           "scenario_family": "MergerIntoSlowTrafficV2",
-          "town": "Town06",
-          "weather": null
+          "scenario_name": "MergerIntoSlowTrafficV2_1",
+          "xml_index": 191
         },
         {
-          "route_id": "26401",
+          "route_id": "37223",
+          "road_id": 856,
+          "town": "Town13",
           "scenario_family": "MergerIntoSlowTrafficV2",
-          "town": "Town06",
-          "weather": null
+          "scenario_name": "MergerIntoSlowTrafficV2_1",
+          "xml_index": 150
         },
         {
-          "route_id": "26408",
+          "route_id": "36792",
+          "road_id": 577,
+          "town": "Town13",
           "scenario_family": "MergerIntoSlowTrafficV2",
-          "town": "Town06",
-          "weather": null
+          "scenario_name": "MergerIntoSlowTrafficV2_1",
+          "xml_index": 31
+        },
+        {
+          "route_id": "37447",
+          "road_id": 886,
+          "town": "Town12",
+          "scenario_family": "MergerIntoSlowTrafficV2",
+          "scenario_name": "MergerIntoSlowTrafficV2_1",
+          "xml_index": 180
+        },
+        {
+          "route_id": "37969",
+          "road_id": 1406,
+          "town": "Town13",
+          "scenario_family": "MergerIntoSlowTrafficV2",
+          "scenario_name": "MergerIntoSlowTrafficV2_1",
+          "xml_index": 12
         }
       ],
       "NonSignalizedJunctionLeftTurn": [
         {
-          "route_id": "2084",
-          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "route_id": "7157",
+          "road_id": 75,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 89
         },
         {
-          "route_id": "2086",
+          "route_id": "26872",
+          "road_id": 453,
+          "town": "Town11",
           "scenario_family": "NonSignalizedJunctionLeftTurn",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 8
         },
         {
-          "route_id": "2091",
-          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "route_id": "7165",
+          "road_id": 482,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 172
+        },
+        {
+          "route_id": "6951",
+          "road_id": 124,
+          "town": "Town12",
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 155
+        },
+        {
+          "route_id": "6999",
+          "road_id": 81,
+          "town": "Town12",
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 57
         },
         {
           "route_id": "26990",
-          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "road_id": 18,
           "town": "Town03",
-          "weather": null
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 175
         },
         {
-          "route_id": "2881",
-          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "route_id": "7456",
+          "road_id": 129,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 190
+        },
+        {
+          "route_id": "7230",
+          "road_id": 219,
+          "town": "Town12",
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 188
+        },
+        {
+          "route_id": "7616",
+          "road_id": 80,
+          "town": "Town12",
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 27
+        },
+        {
+          "route_id": "27005",
+          "road_id": 18,
+          "town": "Town03",
+          "scenario_family": "NonSignalizedJunctionLeftTurn",
+          "scenario_name": "NonSignalizedJunctionLeftTurn_1",
+          "xml_index": 56
         }
       ],
       "NonSignalizedJunctionLeftTurnEnterFlow": [
         {
-          "route_id": "28087",
+          "route_id": "34183",
+          "road_id": 859,
+          "town": "Town13",
           "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town04",
-          "weather": null
-        },
-        {
-          "route_id": "28093",
-          "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town04",
-          "weather": null
-        },
-        {
-          "route_id": "28210",
-          "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "28219",
-          "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "28229",
-          "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "NonSignalizedJunctionLeftTurnEnterFlow_1",
+          "xml_index": 2
         }
       ],
       "NonSignalizedJunctionRightTurn": [
         {
-          "route_id": "2115",
-          "scenario_family": "NonSignalizedJunctionRightTurn",
+          "route_id": "7841",
+          "road_id": 398,
           "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "2903",
           "scenario_family": "NonSignalizedJunctionRightTurn",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3666",
-          "scenario_family": "NonSignalizedJunctionRightTurn",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3670",
-          "scenario_family": "NonSignalizedJunctionRightTurn",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3676",
-          "scenario_family": "NonSignalizedJunctionRightTurn",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "NonSignalizedJunctionRightTurn_1",
+          "xml_index": 66
         }
       ],
       "OppositeVehicleRunningRedLight": [
         {
-          "route_id": "2082",
-          "scenario_family": "OppositeVehicleRunningRedLight",
+          "route_id": "6673",
+          "road_id": 564,
           "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "26944",
           "scenario_family": "OppositeVehicleRunningRedLight",
-          "town": "Town04",
-          "weather": null
-        },
-        {
-          "route_id": "26950",
-          "scenario_family": "OppositeVehicleRunningRedLight",
-          "town": "Town03",
-          "weather": null
-        },
-        {
-          "route_id": "2844",
-          "scenario_family": "OppositeVehicleRunningRedLight",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "2847",
-          "scenario_family": "OppositeVehicleRunningRedLight",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "OppositeVehicleRunningRedLight_1",
+          "xml_index": 109
         }
       ],
       "OppositeVehicleTakingPriority": [
         {
-          "route_id": "2127",
-          "scenario_family": "OppositeVehicleTakingPriority",
+          "route_id": "9395",
+          "road_id": 731,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "OppositeVehicleTakingPriority",
+          "scenario_name": "OppositeVehicleTakingPriority_1",
+          "xml_index": 199
         },
         {
-          "route_id": "2129",
-          "scenario_family": "OppositeVehicleTakingPriority",
+          "route_id": "9102",
+          "road_id": 394,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "OppositeVehicleTakingPriority",
+          "scenario_name": "OppositeVehicleTakingPriority_1",
+          "xml_index": 123
         },
         {
-          "route_id": "2143",
-          "scenario_family": "OppositeVehicleTakingPriority",
+          "route_id": "9196",
+          "road_id": 736,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "OppositeVehicleTakingPriority",
+          "scenario_name": "OppositeVehicleTakingPriority_1",
+          "xml_index": 49
         },
         {
-          "route_id": "2913",
-          "scenario_family": "OppositeVehicleTakingPriority",
+          "route_id": "8859",
+          "road_id": 103,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "OppositeVehicleTakingPriority",
+          "scenario_name": "OppositeVehicleTakingPriority_1",
+          "xml_index": 81
         },
         {
-          "route_id": "3697",
+          "route_id": "9218",
+          "road_id": 845,
+          "town": "Town12",
           "scenario_family": "OppositeVehicleTakingPriority",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "OppositeVehicleTakingPriority_1",
+          "xml_index": 146
         }
       ],
       "ParkedObstacle": [
         {
-          "route_id": "1773",
-          "scenario_family": "ParkedObstacle",
+          "route_id": "19832",
+          "road_id": 563,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ParkedObstacle",
+          "scenario_name": "ParkedObstacle_1",
+          "xml_index": 4
         },
         {
-          "route_id": "24757",
-          "scenario_family": "ParkedObstacle",
-          "town": "Town06",
-          "weather": null
-        },
-        {
-          "route_id": "25318",
-          "scenario_family": "ParkedObstacle",
-          "town": "Town05",
-          "weather": null
-        },
-        {
-          "route_id": "25383",
-          "scenario_family": "ParkedObstacle",
-          "town": "Town15",
-          "weather": null
-        },
-        {
-          "route_id": "2554",
-          "scenario_family": "ParkedObstacle",
+          "route_id": "19681",
+          "road_id": 738,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ParkedObstacle",
+          "scenario_name": "ParkedObstacle_1",
+          "xml_index": 69
+        },
+        {
+          "route_id": "19486",
+          "road_id": 289,
+          "town": "Town12",
+          "scenario_family": "ParkedObstacle",
+          "scenario_name": "ParkedObstacle_1",
+          "xml_index": 124
+        },
+        {
+          "route_id": "19753",
+          "road_id": 721,
+          "town": "Town12",
+          "scenario_family": "ParkedObstacle",
+          "scenario_name": "ParkedObstacle_1",
+          "xml_index": 14
         }
       ],
       "ParkedObstacleTwoWays": [
         {
-          "route_id": "25865",
+          "route_id": "2667",
+          "road_id": 535,
+          "town": "Town12",
           "scenario_family": "ParkedObstacleTwoWays",
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 3
+        },
+        {
+          "route_id": "25753",
+          "road_id": 300,
           "town": "Town11",
-          "weather": null
+          "scenario_family": "ParkedObstacleTwoWays",
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 108
         },
         {
-          "route_id": "25896",
+          "route_id": "25986",
+          "road_id": 39,
+          "town": "Town04",
           "scenario_family": "ParkedObstacleTwoWays",
-          "town": "Town03",
-          "weather": null
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 217
         },
         {
-          "route_id": "2664",
-          "scenario_family": "ParkedObstacleTwoWays",
+          "route_id": "21503",
+          "road_id": 528,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ParkedObstacleTwoWays",
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 181
         },
         {
-          "route_id": "2668",
-          "scenario_family": "ParkedObstacleTwoWays",
+          "route_id": "21496",
+          "road_id": 617,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ParkedObstacleTwoWays",
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 156
         },
         {
-          "route_id": "3457",
+          "route_id": "21546",
+          "road_id": 356,
+          "town": "Town12",
           "scenario_family": "ParkedObstacleTwoWays",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 115
+        },
+        {
+          "route_id": "26153",
+          "road_id": 82,
+          "town": "Town15",
+          "scenario_family": "ParkedObstacleTwoWays",
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 200
+        },
+        {
+          "route_id": "25774",
+          "road_id": 412,
+          "town": "Town11",
+          "scenario_family": "ParkedObstacleTwoWays",
+          "scenario_name": "ParkedObstacleTwoWays_1",
+          "xml_index": 183
         }
       ],
       "ParkingCrossingPedestrian": [
         {
-          "route_id": "18252",
+          "route_id": "24519",
+          "road_id": 20,
+          "town": "Town05",
           "scenario_family": "ParkingCrossingPedestrian",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "ParkingCrossingPedestrian_1",
+          "xml_index": 107
         },
         {
-          "route_id": "24206",
+          "route_id": "24693",
+          "road_id": 99,
+          "town": "Town15",
           "scenario_family": "ParkingCrossingPedestrian",
-          "town": "Town03",
-          "weather": null
-        },
-        {
-          "route_id": "24294",
-          "scenario_family": "ParkingCrossingPedestrian",
-          "town": "Town02",
-          "weather": null
-        },
-        {
-          "route_id": "3248",
-          "scenario_family": "ParkingCrossingPedestrian",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3255",
-          "scenario_family": "ParkingCrossingPedestrian",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "ParkingCrossingPedestrian_1",
+          "xml_index": 212
         }
       ],
       "ParkingCutIn": [
         {
-          "route_id": "1711",
+          "route_id": "24416",
+          "road_id": 76,
+          "town": "Town03",
           "scenario_family": "ParkingCutIn",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "ParkingCutIn_1",
+          "xml_index": 23
         },
         {
-          "route_id": "18305",
-          "scenario_family": "ParkingCutIn",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "18311",
-          "scenario_family": "ParkingCutIn",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "18356",
-          "scenario_family": "ParkingCutIn",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "24759",
-          "scenario_family": "ParkingCutIn",
+          "route_id": "24679",
+          "road_id": 19,
           "town": "Town05",
-          "weather": null
+          "scenario_family": "ParkingCutIn",
+          "scenario_name": "ParkingCutIn_1",
+          "xml_index": 125
+        },
+        {
+          "route_id": "18344",
+          "road_id": 528,
+          "town": "Town12",
+          "scenario_family": "ParkingCutIn",
+          "scenario_name": "ParkingCutIn_1",
+          "xml_index": 33
         }
       ],
       "ParkingExit": [
         {
-          "route_id": "1956",
-          "scenario_family": "ParkingExit",
+          "route_id": "22606",
+          "road_id": 412,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "ParkingExit",
+          "scenario_name": "ParkingExit_1",
+          "xml_index": 106
         },
         {
-          "route_id": "26393",
+          "route_id": "22590",
+          "road_id": 876,
+          "town": "Town12",
           "scenario_family": "ParkingExit",
+          "scenario_name": "ParkingExit_1",
+          "xml_index": 100
+        },
+        {
+          "route_id": "26365",
+          "road_id": 20,
           "town": "Town03",
-          "weather": null
+          "scenario_family": "ParkingExit",
+          "scenario_name": "ParkingExit_1",
+          "xml_index": 157
         },
         {
-          "route_id": "26435",
+          "route_id": "2724",
+          "road_id": 468,
+          "town": "Town12",
           "scenario_family": "ParkingExit",
-          "town": "Town03",
-          "weather": null
+          "scenario_name": "ParkingExit_1",
+          "xml_index": 102
         },
         {
-          "route_id": "3514",
+          "route_id": "22584",
+          "road_id": 873,
+          "town": "Town12",
           "scenario_family": "ParkingExit",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "ParkingExit_1",
+          "xml_index": 178
         },
         {
-          "route_id": "3520",
+          "route_id": "26537",
+          "road_id": 213,
+          "town": "Town15",
           "scenario_family": "ParkingExit",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "ParkingExit_1",
+          "xml_index": 0
+        },
+        {
+          "route_id": "22622",
+          "road_id": 876,
+          "town": "Town12",
+          "scenario_family": "ParkingExit",
+          "scenario_name": "ParkingExit_1",
+          "xml_index": 141
         }
       ],
       "PedestrianCrossing": [
         {
-          "route_id": "14194",
-          "scenario_family": "PedestrianCrossing",
+          "route_id": "14382",
+          "road_id": 730,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "PedestrianCrossing",
+          "scenario_name": "PedestrianCrossing_1",
+          "xml_index": 132
         },
         {
-          "route_id": "25863",
+          "route_id": "13674",
+          "road_id": 604,
+          "town": "Town12",
           "scenario_family": "PedestrianCrossing",
-          "town": "Town07",
-          "weather": null
-        },
-        {
-          "route_id": "27515",
-          "scenario_family": "PedestrianCrossing",
-          "town": "Town03",
-          "weather": null
-        },
-        {
-          "route_id": "27529",
-          "scenario_family": "PedestrianCrossing",
-          "town": "Town04",
-          "weather": null
-        },
-        {
-          "route_id": "27582",
-          "scenario_family": "PedestrianCrossing",
-          "town": "Town11",
-          "weather": null
+          "scenario_name": "PedestrianCrossing_1",
+          "xml_index": 41
         }
       ],
       "SequentialLaneChange": [
         {
-          "route_id": "17563",
-          "scenario_family": "SequentialLaneChange",
+          "route_id": "17564",
+          "road_id": 1157,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "SequentialLaneChange",
+          "scenario_name": "SequentialLaneChange_1",
+          "xml_index": 44
         },
         {
-          "route_id": "17569",
+          "route_id": "24207",
+          "road_id": 40,
+          "town": "Town06",
           "scenario_family": "SequentialLaneChange",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "SequentialLaneChange_1",
+          "xml_index": 96
         },
         {
-          "route_id": "17598",
-          "scenario_family": "SequentialLaneChange",
+          "route_id": "17615",
+          "road_id": 927,
           "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "17635",
           "scenario_family": "SequentialLaneChange",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "17655",
-          "scenario_family": "SequentialLaneChange",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "SequentialLaneChange_1",
+          "xml_index": 59
         }
       ],
       "SignalizedJunctionLeftTurn": [
         {
-          "route_id": "3936",
-          "scenario_family": "SignalizedJunctionLeftTurn",
+          "route_id": "4721",
+          "road_id": 19,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 39
+        },
+        {
+          "route_id": "4621",
+          "road_id": 603,
+          "town": "Town12",
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 208
+        },
+        {
+          "route_id": "334",
+          "road_id": null,
+          "town": "Town07",
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 63
+        },
+        {
+          "route_id": "4104",
+          "road_id": 717,
+          "town": "Town12",
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 45
         },
         {
           "route_id": "4183",
-          "scenario_family": "SignalizedJunctionLeftTurn",
+          "road_id": 1052,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 105
         },
         {
-          "route_id": "4468",
-          "scenario_family": "SignalizedJunctionLeftTurn",
+          "route_id": "4027",
+          "road_id": 336,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 176
         },
         {
-          "route_id": "4669",
-          "scenario_family": "SignalizedJunctionLeftTurn",
+          "route_id": "4582",
+          "road_id": 262,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 184
         },
         {
-          "route_id": "4683",
-          "scenario_family": "SignalizedJunctionLeftTurn",
+          "route_id": "4619",
+          "road_id": 494,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 211
+        },
+        {
+          "route_id": "4734",
+          "road_id": 850,
+          "town": "Town12",
+          "scenario_family": "SignalizedJunctionLeftTurn",
+          "scenario_name": "SignalizedJunctionLeftTurn_1",
+          "xml_index": 142
         }
       ],
       "SignalizedJunctionLeftTurnEnterFlow": [
         {
-          "route_id": "28099",
+          "route_id": "34867",
+          "road_id": 871,
+          "town": "Town13",
           "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town04",
-          "weather": null
+          "scenario_name": "SignalizedJunctionLeftTurnEnterFlow_1",
+          "xml_index": 149
         },
         {
-          "route_id": "28198",
+          "route_id": "34436",
+          "road_id": 1269,
+          "town": "Town13",
           "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town15",
-          "weather": null
+          "scenario_name": "SignalizedJunctionLeftTurnEnterFlow_1",
+          "xml_index": 122
         },
         {
-          "route_id": "28241",
+          "route_id": "35243",
+          "road_id": 709,
+          "town": "Town13",
           "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "SignalizedJunctionLeftTurnEnterFlow_1",
+          "xml_index": 76
         },
         {
-          "route_id": "28243",
+          "route_id": "28147",
+          "road_id": 20,
+          "town": "Town10HD",
           "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "SignalizedJunctionLeftTurnEnterFlow_1",
+          "xml_index": 126
         },
         {
-          "route_id": "28330",
+          "route_id": "35330",
+          "road_id": 952,
+          "town": "Town13",
           "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "SignalizedJunctionLeftTurnEnterFlow_1",
+          "xml_index": 84
+        },
+        {
+          "route_id": "34391",
+          "road_id": 636,
+          "town": "Town13",
+          "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+          "scenario_name": "SignalizedJunctionLeftTurnEnterFlow_1",
+          "xml_index": 51
         }
       ],
       "SignalizedJunctionRightTurn": [
         {
-          "route_id": "2050",
-          "scenario_family": "SignalizedJunctionRightTurn",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "26956",
-          "scenario_family": "SignalizedJunctionRightTurn",
-          "town": "Town05",
-          "weather": null
-        },
-        {
-          "route_id": "26966",
-          "scenario_family": "SignalizedJunctionRightTurn",
-          "town": "Town05",
-          "weather": null
-        },
-        {
-          "route_id": "27018",
-          "scenario_family": "SignalizedJunctionRightTurn",
+          "route_id": "27043",
+          "road_id": 136,
           "town": "Town15",
-          "weather": null
+          "scenario_family": "SignalizedJunctionRightTurn",
+          "scenario_name": "SignalizedJunctionRightTurn_1",
+          "xml_index": 111
         },
         {
-          "route_id": "4937",
+          "route_id": "24948",
+          "road_id": 0,
+          "town": "Town07",
           "scenario_family": "SignalizedJunctionRightTurn",
+          "scenario_name": "SignalizedJunctionRightTurn_1",
+          "xml_index": 128
+        },
+        {
+          "route_id": "5423",
+          "road_id": 324,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "SignalizedJunctionRightTurn",
+          "scenario_name": "SignalizedJunctionRightTurn_1",
+          "xml_index": 36
         }
       ],
       "StaticCutIn": [
         {
-          "route_id": "25358",
+          "route_id": "3483",
+          "road_id": 1216,
+          "town": "Town13",
           "scenario_family": "StaticCutIn",
-          "town": "Town06",
-          "weather": null
+          "scenario_name": "StaticCutIn_1",
+          "xml_index": 7
         },
         {
-          "route_id": "26396",
-          "scenario_family": "StaticCutIn",
-          "town": "Town05",
-          "weather": null
-        },
-        {
-          "route_id": "26405",
-          "scenario_family": "StaticCutIn",
-          "town": "Town15",
-          "weather": null
-        },
-        {
-          "route_id": "2709",
-          "scenario_family": "StaticCutIn",
+          "route_id": "22535",
+          "road_id": 392,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "StaticCutIn",
+          "scenario_name": "StaticCutIn_1",
+          "xml_index": 1
         },
         {
-          "route_id": "2715",
-          "scenario_family": "StaticCutIn",
+          "route_id": "22531",
+          "road_id": 321,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "StaticCutIn",
+          "scenario_name": "StaticCutIn_1",
+          "xml_index": 71
+        },
+        {
+          "route_id": "3502",
+          "road_id": 945,
+          "town": "Town13",
+          "scenario_family": "StaticCutIn",
+          "scenario_name": "StaticCutIn_1",
+          "xml_index": 129
+        },
+        {
+          "route_id": "22331",
+          "road_id": 713,
+          "town": "Town12",
+          "scenario_family": "StaticCutIn",
+          "scenario_name": "StaticCutIn_1",
+          "xml_index": 131
         }
       ],
       "T_Junction": [
         {
-          "route_id": "26458",
+          "route_id": "27994",
+          "road_id": 19,
+          "town": "Town11",
           "scenario_family": "T_Junction",
-          "town": "Town07",
-          "weather": null
+          "scenario_name": "T_Junction_1",
+          "xml_index": 201
         },
         {
-          "route_id": "28035",
+          "route_id": "28008",
+          "road_id": 3,
+          "town": "Town05",
           "scenario_family": "T_Junction",
-          "town": "Town01",
-          "weather": null
+          "scenario_name": "T_Junction_1",
+          "xml_index": 214
         },
         {
-          "route_id": "28048",
+          "route_id": "27907",
+          "road_id": 1,
+          "town": "Town03",
           "scenario_family": "T_Junction",
+          "scenario_name": "T_Junction_1",
+          "xml_index": 65
+        },
+        {
+          "route_id": "24944",
+          "road_id": 10,
           "town": "Town02",
-          "weather": null
+          "scenario_family": "T_Junction",
+          "scenario_name": "T_Junction_1",
+          "xml_index": 38
         },
         {
-          "route_id": "28111",
+          "route_id": "25051",
+          "road_id": 9,
+          "town": "Town01",
           "scenario_family": "T_Junction",
-          "town": "Town04",
-          "weather": null
+          "scenario_name": "T_Junction_1",
+          "xml_index": 91
         },
         {
-          "route_id": "28154",
-          "scenario_family": "T_Junction",
+          "route_id": "25134",
+          "road_id": 16,
           "town": "Town10HD",
-          "weather": null
+          "scenario_family": "T_Junction",
+          "scenario_name": "T_Junction_1",
+          "xml_index": 168
+        },
+        {
+          "route_id": "28180",
+          "road_id": 253,
+          "town": "Town11",
+          "scenario_family": "T_Junction",
+          "scenario_name": "T_Junction_1",
+          "xml_index": 97
+        },
+        {
+          "route_id": "27823",
+          "road_id": 256,
+          "town": "Town15",
+          "scenario_family": "T_Junction",
+          "scenario_name": "T_Junction_1",
+          "xml_index": 165
         }
       ],
       "VanillaNonSignalizedTurn": [
         {
-          "route_id": "2390",
-          "scenario_family": "VanillaNonSignalizedTurn",
+          "route_id": "16542",
+          "road_id": 735,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VanillaNonSignalizedTurn",
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 205
         },
         {
-          "route_id": "2397",
+          "route_id": "27870",
+          "road_id": 32,
+          "town": "Town04",
           "scenario_family": "VanillaNonSignalizedTurn",
-          "town": "Town12",
-          "weather": null
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 95
         },
         {
-          "route_id": "2403",
-          "scenario_family": "VanillaNonSignalizedTurn",
+          "route_id": "16486",
+          "road_id": 735,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VanillaNonSignalizedTurn",
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 87
         },
         {
-          "route_id": "3178",
-          "scenario_family": "VanillaNonSignalizedTurn",
+          "route_id": "16502",
+          "road_id": 596,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VanillaNonSignalizedTurn",
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 145
         },
         {
-          "route_id": "3890",
+          "route_id": "16508",
+          "road_id": 76,
+          "town": "Town12",
           "scenario_family": "VanillaNonSignalizedTurn",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 72
+        },
+        {
+          "route_id": "16522",
+          "road_id": 270,
+          "town": "Town12",
+          "scenario_family": "VanillaNonSignalizedTurn",
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 162
+        },
+        {
+          "route_id": "27916",
+          "road_id": 30,
+          "town": "Town05",
+          "scenario_family": "VanillaNonSignalizedTurn",
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 159
+        },
+        {
+          "route_id": "16529",
+          "road_id": 749,
+          "town": "Town12",
+          "scenario_family": "VanillaNonSignalizedTurn",
+          "scenario_name": "VanillaNonSignalizedTurn_1",
+          "xml_index": 54
         }
       ],
       "VanillaNonSignalizedTurnEncounterStopsign": [
         {
-          "route_id": "2416",
-          "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
+          "route_id": "17280",
+          "road_id": 843,
           "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3184",
           "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3189",
-          "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
-          "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "3904",
-          "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3905",
-          "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VanillaNonSignalizedTurnEncounterStopsign_1",
+          "xml_index": 130
         }
       ],
       "VanillaSignalizedTurnEncounterGreenLight": [
         {
-          "route_id": "14842",
-          "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+          "route_id": "14955",
+          "road_id": 969,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+          "scenario_name": "VanillaSignalizedTurnEncounterGreenLight_1",
+          "xml_index": 117
         },
         {
-          "route_id": "14862",
-          "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+          "route_id": "15071",
+          "road_id": 689,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+          "scenario_name": "VanillaSignalizedTurnEncounterGreenLight_1",
+          "xml_index": 127
         },
         {
-          "route_id": "14909",
-          "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+          "route_id": "15102",
+          "road_id": 867,
           "town": "Town12",
-          "weather": null
-        },
-        {
-          "route_id": "25968",
           "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
-          "town": "Town07",
-          "weather": null
-        },
-        {
-          "route_id": "25975",
-          "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
-          "town": "Town07",
-          "weather": null
+          "scenario_name": "VanillaSignalizedTurnEncounterGreenLight_1",
+          "xml_index": 82
         }
       ],
       "VanillaSignalizedTurnEncounterRedLight": [
         {
-          "route_id": "2373",
-          "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+          "route_id": "16390",
+          "road_id": 816,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+          "scenario_name": "VanillaSignalizedTurnEncounterRedLight_1",
+          "xml_index": 22
         },
         {
-          "route_id": "3144",
-          "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+          "route_id": "15483",
+          "road_id": 157,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+          "scenario_name": "VanillaSignalizedTurnEncounterRedLight_1",
+          "xml_index": 177
         },
         {
-          "route_id": "3865",
+          "route_id": "27787",
+          "road_id": 200,
+          "town": "Town11",
           "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VanillaSignalizedTurnEncounterRedLight_1",
+          "xml_index": 194
         },
         {
-          "route_id": "3869",
+          "route_id": "15612",
+          "road_id": 120,
+          "town": "Town12",
           "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3876",
-          "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VanillaSignalizedTurnEncounterRedLight_1",
+          "xml_index": 90
         }
       ],
       "VehicleOpensDoorTwoWays": [
         {
-          "route_id": "25928",
+          "route_id": "21994",
+          "road_id": 864,
+          "town": "Town12",
           "scenario_family": "VehicleOpensDoorTwoWays",
-          "town": "Town11",
-          "weather": null
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 151
         },
         {
-          "route_id": "3464",
+          "route_id": "21992",
+          "road_id": 451,
+          "town": "Town12",
           "scenario_family": "VehicleOpensDoorTwoWays",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 9
         },
         {
-          "route_id": "3472",
-          "scenario_family": "VehicleOpensDoorTwoWays",
+          "route_id": "3475",
+          "road_id": 1082,
           "town": "Town13",
-          "weather": null
+          "scenario_family": "VehicleOpensDoorTwoWays",
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 15
         },
         {
-          "route_id": "3476",
+          "route_id": "26370",
+          "road_id": 137,
+          "town": "Town15",
           "scenario_family": "VehicleOpensDoorTwoWays",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 195
         },
         {
-          "route_id": "3482",
-          "scenario_family": "VehicleOpensDoorTwoWays",
+          "route_id": "32221",
+          "road_id": 1378,
           "town": "Town13",
-          "weather": null
+          "scenario_family": "VehicleOpensDoorTwoWays",
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 17
+        },
+        {
+          "route_id": "31938",
+          "road_id": 997,
+          "town": "Town13",
+          "scenario_family": "VehicleOpensDoorTwoWays",
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 77
+        },
+        {
+          "route_id": "31736",
+          "road_id": 608,
+          "town": "Town13",
+          "scenario_family": "VehicleOpensDoorTwoWays",
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 193
+        },
+        {
+          "route_id": "31654",
+          "road_id": 1224,
+          "town": "Town13",
+          "scenario_family": "VehicleOpensDoorTwoWays",
+          "scenario_name": "VehicleOpensDoorTwoWays_1",
+          "xml_index": 204
         }
       ],
       "VehicleTurningRoute": [
         {
-          "route_id": "2144",
-          "scenario_family": "VehicleTurningRoute",
+          "route_id": "10364",
+          "road_id": 82,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VehicleTurningRoute",
+          "scenario_name": "VehicleTurningRoute_1",
+          "xml_index": 21
         },
         {
-          "route_id": "2943",
-          "scenario_family": "VehicleTurningRoute",
+          "route_id": "10220",
+          "road_id": 946,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VehicleTurningRoute",
+          "scenario_name": "VehicleTurningRoute_1",
+          "xml_index": 219
         },
         {
-          "route_id": "3708",
+          "route_id": "10089",
+          "road_id": 440,
+          "town": "Town12",
           "scenario_family": "VehicleTurningRoute",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VehicleTurningRoute_1",
+          "xml_index": 196
         },
         {
-          "route_id": "3712",
+          "route_id": "9646",
+          "road_id": 513,
+          "town": "Town12",
           "scenario_family": "VehicleTurningRoute",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VehicleTurningRoute_1",
+          "xml_index": 104
         },
         {
-          "route_id": "3717",
+          "route_id": "10255",
+          "road_id": 274,
+          "town": "Town12",
           "scenario_family": "VehicleTurningRoute",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VehicleTurningRoute_1",
+          "xml_index": 50
         }
       ],
       "VehicleTurningRoutePedestrian": [
         {
-          "route_id": "10857",
-          "scenario_family": "VehicleTurningRoutePedestrian",
+          "route_id": "11215",
+          "road_id": 748,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 119
         },
         {
-          "route_id": "11381",
-          "scenario_family": "VehicleTurningRoutePedestrian",
+          "route_id": "11177",
+          "road_id": 449,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 35
         },
         {
-          "route_id": "2164",
-          "scenario_family": "VehicleTurningRoutePedestrian",
+          "route_id": "10791",
+          "road_id": 97,
           "town": "Town12",
-          "weather": null
+          "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 140
         },
         {
-          "route_id": "3731",
+          "route_id": "10552",
+          "road_id": 115,
+          "town": "Town12",
           "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 147
+        },
+        {
+          "route_id": "11010",
+          "road_id": 261,
+          "town": "Town12",
+          "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 218
+        },
+        {
+          "route_id": "10793",
+          "road_id": 564,
+          "town": "Town12",
+          "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 209
+        },
+        {
+          "route_id": "11333",
+          "road_id": 116,
+          "town": "Town12",
+          "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 85
+        },
+        {
+          "route_id": "3740",
+          "road_id": 741,
           "town": "Town13",
-          "weather": null
+          "scenario_family": "VehicleTurningRoutePedestrian",
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 78
         },
         {
-          "route_id": "3737",
+          "route_id": "27297",
+          "road_id": 474,
+          "town": "Town11",
           "scenario_family": "VehicleTurningRoutePedestrian",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "VehicleTurningRoutePedestrian_1",
+          "xml_index": 202
         }
       ],
       "YieldToEmergencyVehicle": [
         {
-          "route_id": "25378",
+          "route_id": "469",
+          "road_id": null,
+          "town": "Town15",
           "scenario_family": "YieldToEmergencyVehicle",
-          "town": "Town03",
-          "weather": null
+          "scenario_name": "YieldToEmergencyVehicle_1",
+          "xml_index": 25
         },
         {
-          "route_id": "3364",
+          "route_id": "25538",
+          "road_id": null,
+          "town": "Town04",
           "scenario_family": "YieldToEmergencyVehicle",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "YieldToEmergencyVehicle_1",
+          "xml_index": 28
         },
         {
-          "route_id": "3373",
+          "route_id": "25612",
+          "road_id": null,
+          "town": "Town05",
           "scenario_family": "YieldToEmergencyVehicle",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3378",
-          "scenario_family": "YieldToEmergencyVehicle",
-          "town": "Town13",
-          "weather": null
-        },
-        {
-          "route_id": "3380",
-          "scenario_family": "YieldToEmergencyVehicle",
-          "town": "Town13",
-          "weather": null
+          "scenario_name": "YieldToEmergencyVehicle_1",
+          "xml_index": 40
         }
       ]
     }
@@ -1468,23 +1917,35 @@
       "family": "Accident",
       "assignments": [
         {
-          "route_id": "2539",
+          "route_id": "25215",
           "split": "train_seed"
         },
         {
-          "route_id": "2534",
+          "route_id": "25169",
           "split": "train_seed"
         },
         {
-          "route_id": "3307",
+          "route_id": "24906",
           "split": "train_seed"
         },
         {
-          "route_id": "24240",
+          "route_id": "19359",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "19186",
           "split": "iterative_validation"
         },
         {
-          "route_id": "24816",
+          "route_id": "19324",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "18907",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "19207",
           "split": "frozen_holdout"
         }
       ]
@@ -1493,23 +1954,35 @@
       "family": "AccidentTwoWays",
       "assignments": [
         {
-          "route_id": "25857",
+          "route_id": "30596",
           "split": "train_seed"
         },
         {
-          "route_id": "2643",
+          "route_id": "31100",
           "split": "train_seed"
         },
         {
-          "route_id": "3410",
+          "route_id": "30691",
           "split": "train_seed"
         },
         {
-          "route_id": "1852",
+          "route_id": "30939",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "25727",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "25783",
           "split": "iterative_validation"
         },
         {
-          "route_id": "25845",
+          "route_id": "31124",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "31045",
           "split": "frozen_holdout"
         }
       ]
@@ -1518,23 +1991,15 @@
       "family": "BlockedIntersection",
       "assignments": [
         {
-          "route_id": "2215",
+          "route_id": "12791",
           "split": "train_seed"
         },
         {
-          "route_id": "2204",
+          "route_id": "12933",
           "split": "train_seed"
         },
         {
-          "route_id": "27532",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "2989",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "27494",
+          "route_id": "13231",
           "split": "frozen_holdout"
         }
       ]
@@ -1543,23 +2008,51 @@
       "family": "ConstructionObstacle",
       "assignments": [
         {
-          "route_id": "2509",
+          "route_id": "18647",
           "split": "train_seed"
         },
         {
-          "route_id": "24367",
+          "route_id": "18551",
           "split": "train_seed"
         },
         {
-          "route_id": "24785",
+          "route_id": "24497",
           "split": "train_seed"
         },
         {
-          "route_id": "2513",
+          "route_id": "24622",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "24955",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "18777",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "18543",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "18868",
           "split": "iterative_validation"
         },
         {
-          "route_id": "24795",
+          "route_id": "2520",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "18857",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "18512",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "18490",
           "split": "frozen_holdout"
         }
       ]
@@ -1568,23 +2061,47 @@
       "family": "ConstructionObstacleTwoWays",
       "assignments": [
         {
-          "route_id": "1825",
+          "route_id": "30202",
           "split": "train_seed"
         },
         {
-          "route_id": "2606",
+          "route_id": "30313",
           "split": "train_seed"
         },
         {
-          "route_id": "1833",
+          "route_id": "29770",
           "split": "train_seed"
         },
         {
-          "route_id": "20920",
+          "route_id": "2614",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "29893",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "29538",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "2608",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "30283",
           "split": "iterative_validation"
         },
         {
-          "route_id": "25424",
+          "route_id": "30008",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "29629",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "29856",
           "split": "frozen_holdout"
         }
       ]
@@ -1593,23 +2110,39 @@
       "family": "ControlLoss",
       "assignments": [
         {
-          "route_id": "24340",
+          "route_id": "23469",
           "split": "train_seed"
         },
         {
-          "route_id": "3561",
+          "route_id": "23470",
           "split": "train_seed"
         },
         {
-          "route_id": "26418",
+          "route_id": "23199",
           "split": "train_seed"
         },
         {
-          "route_id": "24784",
+          "route_id": "33202",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "23299",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "24758",
           "split": "iterative_validation"
         },
         {
-          "route_id": "24841",
+          "route_id": "26723",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "32517",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "23604",
           "split": "frozen_holdout"
         }
       ]
@@ -1618,23 +2151,19 @@
       "family": "CrossingBicycleFlow",
       "assignments": [
         {
-          "route_id": "3090",
+          "route_id": "35418",
           "split": "train_seed"
         },
         {
-          "route_id": "3093",
+          "route_id": "35623",
           "split": "train_seed"
         },
         {
-          "route_id": "3100",
-          "split": "train_seed"
+          "route_id": "35907",
+          "split": "frozen_holdout"
         },
         {
-          "route_id": "3086",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "3099",
+          "route_id": "36360",
           "split": "frozen_holdout"
         }
       ]
@@ -1643,23 +2172,43 @@
       "family": "DynamicObjectCrossing",
       "assignments": [
         {
-          "route_id": "24224",
+          "route_id": "18160",
           "split": "train_seed"
         },
         {
-          "route_id": "17752",
+          "route_id": "17965",
           "split": "train_seed"
         },
         {
-          "route_id": "24252",
+          "route_id": "2460",
           "split": "train_seed"
         },
         {
-          "route_id": "24333",
+          "route_id": "18174",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "17749",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "17853",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "17892",
           "split": "iterative_validation"
         },
         {
-          "route_id": "24211",
+          "route_id": "17921",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "18027",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "18073",
           "split": "frozen_holdout"
         }
       ]
@@ -1668,23 +2217,15 @@
       "family": "EnterActorFlow",
       "assignments": [
         {
-          "route_id": "11755",
+          "route_id": "11658",
           "split": "train_seed"
         },
         {
-          "route_id": "3749",
+          "route_id": "11738",
           "split": "train_seed"
         },
         {
-          "route_id": "11715",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "2201",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "27506",
+          "route_id": "27392",
           "split": "frozen_holdout"
         }
       ]
@@ -1693,23 +2234,15 @@
       "family": "HardBreakRoute",
       "assignments": [
         {
-          "route_id": "24781",
+          "route_id": "24721",
           "split": "train_seed"
         },
         {
-          "route_id": "24330",
+          "route_id": "22983",
           "split": "train_seed"
         },
         {
-          "route_id": "3540",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "26406",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "26456",
+          "route_id": "22651",
           "split": "frozen_holdout"
         }
       ]
@@ -1718,23 +2251,15 @@
       "family": "HazardAtSideLane",
       "assignments": [
         {
-          "route_id": "25300",
+          "route_id": "29183",
           "split": "train_seed"
         },
         {
-          "route_id": "1790",
+          "route_id": "28387",
           "split": "train_seed"
         },
         {
-          "route_id": "25439",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "25381",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "1792",
+          "route_id": "29073",
           "split": "frozen_holdout"
         }
       ]
@@ -1743,23 +2268,31 @@
       "family": "HazardAtSideLaneTwoWays",
       "assignments": [
         {
-          "route_id": "25955",
+          "route_id": "20999",
           "split": "train_seed"
         },
         {
-          "route_id": "24258",
+          "route_id": "25613",
           "split": "train_seed"
         },
         {
-          "route_id": "25951",
+          "route_id": "21411",
           "split": "train_seed"
         },
         {
-          "route_id": "3436",
+          "route_id": "21037",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "21009",
           "split": "iterative_validation"
         },
         {
-          "route_id": "25854",
+          "route_id": "21188",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "21102",
           "split": "frozen_holdout"
         }
       ]
@@ -1768,48 +2301,19 @@
       "family": "HighwayCutIn",
       "assignments": [
         {
-          "route_id": "3072",
+          "route_id": "2299",
           "split": "train_seed"
         },
         {
-          "route_id": "3074",
+          "route_id": "23842",
           "split": "train_seed"
         },
         {
-          "route_id": "3080",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3813",
+          "route_id": "23697",
           "split": "iterative_validation"
         },
         {
-          "route_id": "2286",
-          "split": "frozen_holdout"
-        }
-      ]
-    },
-    {
-      "family": "HighwayExit",
-      "assignments": [
-        {
-          "route_id": "23670",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "23658",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "24041",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "23687",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "23659",
+          "route_id": "3816",
           "split": "frozen_holdout"
         }
       ]
@@ -1818,48 +2322,19 @@
       "family": "InterurbanActorFlow",
       "assignments": [
         {
-          "route_id": "23918",
+          "route_id": "4",
           "split": "train_seed"
         },
         {
-          "route_id": "24098",
+          "route_id": "24",
           "split": "train_seed"
         },
         {
-          "route_id": "23901",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "23930",
+          "route_id": "28",
           "split": "iterative_validation"
         },
         {
-          "route_id": "23910",
-          "split": "frozen_holdout"
-        }
-      ]
-    },
-    {
-      "family": "InterurbanAdvancedActorFlow",
-      "assignments": [
-        {
-          "route_id": "23695",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "23708",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "23700",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "24078",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "24071",
+          "route_id": "12",
           "split": "frozen_holdout"
         }
       ]
@@ -1868,24 +2343,16 @@
       "family": "InvadingTurn",
       "assignments": [
         {
-          "route_id": "3572",
+          "route_id": "2797",
           "split": "train_seed"
         },
         {
-          "route_id": "2802",
+          "route_id": "2787",
           "split": "train_seed"
         },
         {
-          "route_id": "2790",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3575",
+          "route_id": "26828",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "3564",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -1893,24 +2360,12 @@
       "family": "MergerIntoSlowTraffic",
       "assignments": [
         {
-          "route_id": "3800",
+          "route_id": "26023",
           "split": "train_seed"
         },
         {
-          "route_id": "3785",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3048",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "2273",
+          "route_id": "24151",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "2283",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -1918,23 +2373,31 @@
       "family": "MergerIntoSlowTrafficV2",
       "assignments": [
         {
-          "route_id": "26394",
+          "route_id": "24162",
           "split": "train_seed"
         },
         {
-          "route_id": "26408",
+          "route_id": "24099",
           "split": "train_seed"
         },
         {
-          "route_id": "24092",
+          "route_id": "37391",
           "split": "train_seed"
         },
         {
-          "route_id": "23771",
+          "route_id": "37223",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "36792",
           "split": "iterative_validation"
         },
         {
-          "route_id": "26401",
+          "route_id": "37447",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "37969",
           "split": "frozen_holdout"
         }
       ]
@@ -1943,23 +2406,43 @@
       "family": "NonSignalizedJunctionLeftTurn",
       "assignments": [
         {
-          "route_id": "2086",
+          "route_id": "7157",
           "split": "train_seed"
         },
         {
-          "route_id": "2084",
+          "route_id": "26872",
           "split": "train_seed"
         },
         {
-          "route_id": "2091",
+          "route_id": "7165",
           "split": "train_seed"
         },
         {
-          "route_id": "2881",
-          "split": "iterative_validation"
+          "route_id": "6951",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "6999",
+          "split": "train_seed"
         },
         {
           "route_id": "26990",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "7456",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "7230",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "7616",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "27005",
           "split": "frozen_holdout"
         }
       ]
@@ -1968,24 +2451,8 @@
       "family": "NonSignalizedJunctionLeftTurnEnterFlow",
       "assignments": [
         {
-          "route_id": "28093",
+          "route_id": "34183",
           "split": "train_seed"
-        },
-        {
-          "route_id": "28210",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "28219",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "28229",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "28087",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -1993,24 +2460,8 @@
       "family": "NonSignalizedJunctionRightTurn",
       "assignments": [
         {
-          "route_id": "3670",
+          "route_id": "7841",
           "split": "train_seed"
-        },
-        {
-          "route_id": "2903",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3676",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "2115",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "3666",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2018,24 +2469,8 @@
       "family": "OppositeVehicleRunningRedLight",
       "assignments": [
         {
-          "route_id": "2847",
+          "route_id": "6673",
           "split": "train_seed"
-        },
-        {
-          "route_id": "26950",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "26944",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "2082",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "2844",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2043,23 +2478,23 @@
       "family": "OppositeVehicleTakingPriority",
       "assignments": [
         {
-          "route_id": "2127",
+          "route_id": "9395",
           "split": "train_seed"
         },
         {
-          "route_id": "3697",
+          "route_id": "9102",
           "split": "train_seed"
         },
         {
-          "route_id": "2129",
+          "route_id": "9196",
           "split": "train_seed"
         },
         {
-          "route_id": "2143",
+          "route_id": "8859",
           "split": "iterative_validation"
         },
         {
-          "route_id": "2913",
+          "route_id": "9218",
           "split": "frozen_holdout"
         }
       ]
@@ -2068,23 +2503,19 @@
       "family": "ParkedObstacle",
       "assignments": [
         {
-          "route_id": "25318",
+          "route_id": "19832",
           "split": "train_seed"
         },
         {
-          "route_id": "2554",
+          "route_id": "19681",
           "split": "train_seed"
         },
         {
-          "route_id": "24757",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "25383",
+          "route_id": "19486",
           "split": "iterative_validation"
         },
         {
-          "route_id": "1773",
+          "route_id": "19753",
           "split": "frozen_holdout"
         }
       ]
@@ -2093,23 +2524,35 @@
       "family": "ParkedObstacleTwoWays",
       "assignments": [
         {
-          "route_id": "2664",
+          "route_id": "2667",
           "split": "train_seed"
         },
         {
-          "route_id": "25896",
+          "route_id": "25753",
           "split": "train_seed"
         },
         {
-          "route_id": "3457",
+          "route_id": "25986",
           "split": "train_seed"
         },
         {
-          "route_id": "25865",
+          "route_id": "21503",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "21496",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "21546",
           "split": "iterative_validation"
         },
         {
-          "route_id": "2668",
+          "route_id": "26153",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "25774",
           "split": "frozen_holdout"
         }
       ]
@@ -2118,24 +2561,12 @@
       "family": "ParkingCrossingPedestrian",
       "assignments": [
         {
-          "route_id": "24294",
+          "route_id": "24519",
           "split": "train_seed"
         },
         {
-          "route_id": "3255",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3248",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "18252",
+          "route_id": "24693",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "24206",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2143,24 +2574,16 @@
       "family": "ParkingCutIn",
       "assignments": [
         {
-          "route_id": "18356",
+          "route_id": "24416",
           "split": "train_seed"
         },
         {
-          "route_id": "24759",
+          "route_id": "24679",
           "split": "train_seed"
         },
         {
-          "route_id": "18305",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "18311",
+          "route_id": "18344",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "1711",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2168,23 +2591,31 @@
       "family": "ParkingExit",
       "assignments": [
         {
-          "route_id": "3514",
+          "route_id": "22606",
           "split": "train_seed"
         },
         {
-          "route_id": "26435",
+          "route_id": "22590",
           "split": "train_seed"
         },
         {
-          "route_id": "26393",
+          "route_id": "26365",
           "split": "train_seed"
         },
         {
-          "route_id": "3520",
+          "route_id": "2724",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "22584",
           "split": "iterative_validation"
         },
         {
-          "route_id": "1956",
+          "route_id": "26537",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "22622",
           "split": "frozen_holdout"
         }
       ]
@@ -2193,24 +2624,12 @@
       "family": "PedestrianCrossing",
       "assignments": [
         {
-          "route_id": "27582",
+          "route_id": "14382",
           "split": "train_seed"
         },
         {
-          "route_id": "27515",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "25863",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "27529",
+          "route_id": "13674",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "14194",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2218,24 +2637,16 @@
       "family": "SequentialLaneChange",
       "assignments": [
         {
-          "route_id": "17563",
+          "route_id": "17564",
           "split": "train_seed"
         },
         {
-          "route_id": "17655",
+          "route_id": "24207",
           "split": "train_seed"
         },
         {
-          "route_id": "17598",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "17569",
+          "route_id": "17615",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "17635",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2243,7 +2654,19 @@
       "family": "SignalizedJunctionLeftTurn",
       "assignments": [
         {
-          "route_id": "3936",
+          "route_id": "4721",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "4621",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "334",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "4104",
           "split": "train_seed"
         },
         {
@@ -2251,15 +2674,19 @@
           "split": "train_seed"
         },
         {
-          "route_id": "4669",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "4468",
+          "route_id": "4027",
           "split": "iterative_validation"
         },
         {
-          "route_id": "4683",
+          "route_id": "4582",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "4619",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "4734",
           "split": "frozen_holdout"
         }
       ]
@@ -2268,23 +2695,27 @@
       "family": "SignalizedJunctionLeftTurnEnterFlow",
       "assignments": [
         {
-          "route_id": "28241",
+          "route_id": "34867",
           "split": "train_seed"
         },
         {
-          "route_id": "28243",
+          "route_id": "34436",
           "split": "train_seed"
         },
         {
-          "route_id": "28099",
+          "route_id": "35243",
           "split": "train_seed"
         },
         {
-          "route_id": "28198",
+          "route_id": "28147",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "35330",
           "split": "iterative_validation"
         },
         {
-          "route_id": "28330",
+          "route_id": "34391",
           "split": "frozen_holdout"
         }
       ]
@@ -2293,24 +2724,16 @@
       "family": "SignalizedJunctionRightTurn",
       "assignments": [
         {
-          "route_id": "27018",
+          "route_id": "27043",
           "split": "train_seed"
         },
         {
-          "route_id": "26966",
+          "route_id": "24948",
           "split": "train_seed"
         },
         {
-          "route_id": "4937",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "26956",
+          "route_id": "5423",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "2050",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2318,23 +2741,23 @@
       "family": "StaticCutIn",
       "assignments": [
         {
-          "route_id": "26396",
+          "route_id": "3483",
           "split": "train_seed"
         },
         {
-          "route_id": "25358",
+          "route_id": "22535",
           "split": "train_seed"
         },
         {
-          "route_id": "2715",
+          "route_id": "22531",
           "split": "train_seed"
         },
         {
-          "route_id": "26405",
+          "route_id": "3502",
           "split": "iterative_validation"
         },
         {
-          "route_id": "2709",
+          "route_id": "22331",
           "split": "frozen_holdout"
         }
       ]
@@ -2343,23 +2766,35 @@
       "family": "T_Junction",
       "assignments": [
         {
-          "route_id": "28035",
+          "route_id": "27994",
           "split": "train_seed"
         },
         {
-          "route_id": "28154",
+          "route_id": "28008",
           "split": "train_seed"
         },
         {
-          "route_id": "28048",
+          "route_id": "27907",
           "split": "train_seed"
         },
         {
-          "route_id": "26458",
+          "route_id": "24944",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "25051",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "25134",
           "split": "iterative_validation"
         },
         {
-          "route_id": "28111",
+          "route_id": "28180",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "27823",
           "split": "frozen_holdout"
         }
       ]
@@ -2368,23 +2803,35 @@
       "family": "VanillaNonSignalizedTurn",
       "assignments": [
         {
-          "route_id": "2390",
+          "route_id": "16542",
           "split": "train_seed"
         },
         {
-          "route_id": "3178",
+          "route_id": "27870",
           "split": "train_seed"
         },
         {
-          "route_id": "3890",
+          "route_id": "16486",
           "split": "train_seed"
         },
         {
-          "route_id": "2397",
+          "route_id": "16502",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "16508",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "16522",
           "split": "iterative_validation"
         },
         {
-          "route_id": "2403",
+          "route_id": "27916",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "16529",
           "split": "frozen_holdout"
         }
       ]
@@ -2393,24 +2840,8 @@
       "family": "VanillaNonSignalizedTurnEncounterStopsign",
       "assignments": [
         {
-          "route_id": "3189",
+          "route_id": "17280",
           "split": "train_seed"
-        },
-        {
-          "route_id": "3905",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3904",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3184",
-          "split": "iterative_validation"
-        },
-        {
-          "route_id": "2416",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2418,24 +2849,16 @@
       "family": "VanillaSignalizedTurnEncounterGreenLight",
       "assignments": [
         {
-          "route_id": "14909",
+          "route_id": "14955",
           "split": "train_seed"
         },
         {
-          "route_id": "25975",
+          "route_id": "15071",
           "split": "train_seed"
         },
         {
-          "route_id": "14862",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "14842",
+          "route_id": "15102",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "25968",
-          "split": "frozen_holdout"
         }
       ]
     },
@@ -2443,23 +2866,19 @@
       "family": "VanillaSignalizedTurnEncounterRedLight",
       "assignments": [
         {
-          "route_id": "3876",
+          "route_id": "16390",
           "split": "train_seed"
         },
         {
-          "route_id": "3144",
+          "route_id": "15483",
           "split": "train_seed"
         },
         {
-          "route_id": "2373",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3869",
+          "route_id": "27787",
           "split": "iterative_validation"
         },
         {
-          "route_id": "3865",
+          "route_id": "15612",
           "split": "frozen_holdout"
         }
       ]
@@ -2468,23 +2887,35 @@
       "family": "VehicleOpensDoorTwoWays",
       "assignments": [
         {
-          "route_id": "3464",
+          "route_id": "21994",
           "split": "train_seed"
         },
         {
-          "route_id": "25928",
+          "route_id": "21992",
           "split": "train_seed"
         },
         {
-          "route_id": "3482",
+          "route_id": "3475",
           "split": "train_seed"
         },
         {
-          "route_id": "3472",
+          "route_id": "26370",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "32221",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "31938",
           "split": "iterative_validation"
         },
         {
-          "route_id": "3476",
+          "route_id": "31736",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "31654",
           "split": "frozen_holdout"
         }
       ]
@@ -2493,23 +2924,23 @@
       "family": "VehicleTurningRoute",
       "assignments": [
         {
-          "route_id": "3712",
+          "route_id": "10364",
           "split": "train_seed"
         },
         {
-          "route_id": "3708",
+          "route_id": "10220",
           "split": "train_seed"
         },
         {
-          "route_id": "3717",
+          "route_id": "10089",
           "split": "train_seed"
         },
         {
-          "route_id": "2943",
+          "route_id": "9646",
           "split": "iterative_validation"
         },
         {
-          "route_id": "2144",
+          "route_id": "10255",
           "split": "frozen_holdout"
         }
       ]
@@ -2518,23 +2949,39 @@
       "family": "VehicleTurningRoutePedestrian",
       "assignments": [
         {
-          "route_id": "3731",
+          "route_id": "11215",
           "split": "train_seed"
         },
         {
-          "route_id": "3737",
+          "route_id": "11177",
           "split": "train_seed"
         },
         {
-          "route_id": "10857",
+          "route_id": "10791",
           "split": "train_seed"
         },
         {
-          "route_id": "2164",
+          "route_id": "10552",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "11010",
+          "split": "train_seed"
+        },
+        {
+          "route_id": "10793",
           "split": "iterative_validation"
         },
         {
-          "route_id": "11381",
+          "route_id": "11333",
+          "split": "iterative_validation"
+        },
+        {
+          "route_id": "3740",
+          "split": "frozen_holdout"
+        },
+        {
+          "route_id": "27297",
           "split": "frozen_holdout"
         }
       ]
@@ -2543,24 +2990,16 @@
       "family": "YieldToEmergencyVehicle",
       "assignments": [
         {
-          "route_id": "3373",
+          "route_id": "469",
           "split": "train_seed"
         },
         {
-          "route_id": "25378",
+          "route_id": "25538",
           "split": "train_seed"
         },
         {
-          "route_id": "3378",
-          "split": "train_seed"
-        },
-        {
-          "route_id": "3380",
+          "route_id": "25612",
           "split": "iterative_validation"
-        },
-        {
-          "route_id": "3364",
-          "split": "frozen_holdout"
         }
       ]
     }
