@@ -29,6 +29,15 @@ bash scripts/onsite.sh posttraining --mode train --round-index 1 --dataset-id DA
 
 The training scope updates the planning regression branch and keeps the rest of the model frozen. Raw episode admission and checkpoint promotion require the hashes and provenance specified in docs/POSTTRAINING_PIPELINE_V1.md.
 
+The B2D post-training workflow follows the preserved OnSite DAgger contract. A
+round starts from one frozen student checkpoint, collects new shadow takeovers
+only on `train_seed`, admits each episode through the route and raw gates,
+trains a new candidate, and validates it as a pure student on
+`iterative_validation`. More epochs on an unchanged dataset do not create a
+new DAgger round. The frozen holdout remains untouched until the final
+checkpoint is sealed. See `docs/B2D220_DAGGER_ROUND_PROTOCOL_20261122.zh.md`
+and `scripts/posttraining/b2d220_dagger_round.py`.
+
 ## B2D220 training-pool admission
 
 The B2D220 gate is isolated from the existing `competition_v1` pool logic. It

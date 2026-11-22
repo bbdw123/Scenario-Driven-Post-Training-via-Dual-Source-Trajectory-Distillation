@@ -12,6 +12,8 @@
 
 一个轮次以输入学生权重为锚点。准备数据时，模仿使用截至该轮的全部验收样本，连续偏好只使用当前轮样本；每次准备生成冻结 manifest，后续收录不回写已准备的数据集。训练结果以原生完整权重写入本轮 checkpoints/，来源和输出哈希登记在运行记录。轮次目录的详细结构见 [资产目录](ARTIFACT_LAYOUT.md)，训练损失及限制见 [后训练流程](POSTTRAINING_PIPELINE_V1.md)。
 
+每个后续轮次都必须先以上一轮选定的学生 checkpoint 创建新的 collection plan，再在 `train_seed` 重新 rollout 并采集新的 Teacher supervision。轮次级准入由 `scripts/posttraining/b2d220_dagger_round.py` 校验，逐 episode 准入仍由现有 pool 和独立 B2D220 gate 负责。旧轮次 raw、pool 和 dataset 保持只读。
+
 ## 共享边界
 
 protocol/configs/ 只包含 project、collection、teacher、training、evaluation 五份职责配置。raw episode 只记录闭环事实；训练资格由所选训练适配器和本轮收录检查决定，不能从某个独立标签或 B2D 代理分推断。正式结论只使用 competition_v1；b2d_proxy 是诊断命名空间。Teacher 辅助闭环分与训练后纯学生分严格区分。

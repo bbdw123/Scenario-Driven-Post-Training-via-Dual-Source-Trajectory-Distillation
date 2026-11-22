@@ -81,7 +81,17 @@ episode_role=anchor
 
 ## 采集准入
 
-每条路线先通过以下检查，之后才进入训练池
+每条路线先通过采集前路线准入，再通过采集后 episode 入池审核。两道门都通过后，数据才可以进入训练池。
+
+采集前路线准入包括
+
+1. 路线属于 `train_seed`，且 route identity 与官方 XML、Town、road identity、场景和天气字段一致。
+2. 当前学生 checkpoint、代码提交、配置、seed、地图和 XODR SHA 已冻结。
+3. CARLA、端口、GPU、显示、磁盘和项目锁通过资源检查。
+4. 当前轮次、batch、dataset、run identity 与采集学生 checkpoint 绑定。
+5. 验证集和冻结测试集未开启 Teacher 采集、raw 标签采集或训练数据写入。
+
+采集后 episode 入池审核包括
 
 1. 原生 worker 和批次退出记录可追溯。
 2. 路线、Town、地图 OpenDRIVE、官方 XML 和 checkpoint SHA 一致。
@@ -90,15 +100,28 @@ episode_role=anchor
 5. 事件、车辆状态、交通灯、路线几何和学生输出均可关联到同一帧。
 6. 运行失败与基础设施失败分开。`TickRuntime` 不直接当作模型错误样本。
 7. 训练池、原始 raw、正式评分结果和诊断日志分目录保存。
+8. 正式路线结果完整、评分可审计、硬违规为空，native replay 和 selected sample 审核通过。
+9. Teacher 版本、collector 提交、标签来源、路线、地图、seed 和 checkpoint 没有混用。
+10. episode 没有在当前轮次或更早轮次重复入池。
+
+采集失败的路线保留原始诊断。只有 CARLA、UE、端口或依赖等已确认的基础设施故障，且旧进程已经完全退出，才允许创建新的 fresh attempt。驾驶 partial、blocked、collision 和低分结果不能通过无变化重跑来追分。
 
 ## 训练与验证流程
 
 1. 完成全部 220 条 M0 基线，固定官方 XML、模型 SHA、随机种子和评分器版本。
 2. 只在 132 条训练路线中采集纠正池和保持池。
 3. 训练规划分支。纠正目标来自 Teacher，保持目标来自 M0 anchor。两类损失分角色计算，再按预先登记的权重合并。
-4. 只用 33 条验证路线选择训练轮数、学习率、纠正与保持比例。验证路线只做纯学生闭环，不采教师接管数据。
-5. 冻结 checkpoint 后，在 33 条测试路线进行一次正式纯学生闭环。测试阶段不允许换模型、补采、调参或按结果重跑。
-6. 最后用同一冻结 checkpoint 跑完整 220 条路线，作为工程覆盖报告，不替代 33 条测试集主结果。
+4. 只用 44 条验证路线选择训练轮数、学习率、纠正与保持比例。验证路线只做纯学生闭环，不采教师接管数据。
+5. 冻结 checkpoint 后，在 44 条测试路线进行一次正式纯学生闭环。测试阶段不允许换模型、补采、调参或按结果重跑。
+6. 最后用同一冻结 checkpoint 跑完整 220 条路线，作为工程覆盖报告，不替代 44 条测试集主结果。
+
+### DAgger 轮次
+
+第一轮以 B2D M0 学生为输入。完成训练池入池和训练后，验证路线只用于纯学生选择。若验证结果仍显示困难场景没有改善，下一轮必须使用上一轮选定的学生 checkpoint 在 `train_seed` 上重新 rollout，再采集新的 Teacher 纠正 episode。
+
+每个后续轮次都需要独立的 collection plan、rollout、Teacher supervision、pool snapshot、dataset manifest、训练结果和纯学生验证结果。旧轮次 raw 和冻结 dataset 只读保留。累计轮次用于 imitation，当前轮次用于当前轮监督或 preference。只在旧数据上增加 epoch 不构成新的 DAgger 轮次。
+
+每轮验证完成后，只有通过 promotion gate 的学生 checkpoint 才能成为下一轮的采集输入。`iterative_validation` 不能生成训练标签，`frozen_holdout` 在最终冻结前不能被访问。
 
 ## 结果口径
 
