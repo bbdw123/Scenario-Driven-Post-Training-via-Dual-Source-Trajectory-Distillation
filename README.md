@@ -28,3 +28,23 @@ bash scripts/onsite.sh posttraining --mode train --round-index 1 --dataset-id DA
 ~~~
 
 The training scope updates the planning regression branch and keeps the rest of the model frozen. Raw episode admission and checkpoint promotion require the hashes and provenance specified in docs/POSTTRAINING_PIPELINE_V1.md.
+
+## B2D220 training-pool admission
+
+The B2D220 gate is isolated from the existing `competition_v1` pool logic. It
+validates one native route against the frozen 220-route inventory, the native
+single-route result, the raw manifest and the nine-candidate label audit.
+
+```bash
+python scripts/posttraining/b2d220_pool_admission.py \
+  --result-json PATH/route_result.json \
+  --inventory protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json \
+  --raw-manifest PATH/raw_manifest.json \
+  --label-audit PATH/label_audit.json \
+  --min-route-score 70
+```
+
+Only `train_seed` routes can be admitted. Validation and frozen-holdout routes
+remain evaluation-only even when their score is high. The module does not
+modify `src/onsite_common/posttraining/v1/pool.py`, the official evaluator,
+CARLA, route XML or model weights.
