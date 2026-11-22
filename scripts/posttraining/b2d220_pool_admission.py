@@ -132,9 +132,25 @@ def validate_inventory(inventory: Mapping[str, Any]) -> Tuple[Dict[str, Dict[str
 
     entries = list(_iter_inventory_entries(inventory))
     route_ids = [str(entry["route_id"]) for entry in entries]
-    if len(route_ids) != EXPECTED_INVENTORY_ROUTE_COUNT:
+    # Count IDs from the authoritative assignment list before normalization.
+    # This preserves duplicate detection even though the normalized lookup is
+    # keyed by route_id.
+    raw_route_ids: List[str] = []
+    for route in _as_list(inventory.get("routes")):
+        if _is_mapping(route) and route.get("route_id") is not None:
+            raw_route_ids.append(str(route["route_id"]))
+    for family_block in _as_list(inventory.get("families")):
+        if not _is_mapping(family_block):
+            continue
+        for assignment in _as_list(family_block.get("assignments")):
+            if _is_mapping(assignment) and assignment.get("route_id") is not None:
+                raw_route_ids.append(str(assignment["route_id"]))
+    if not raw_route_ids:
+        raw_route_ids = list(route_ids)
+
+    if len(raw_route_ids) != EXPECTED_INVENTORY_ROUTE_COUNT or len(route_ids) != EXPECTED_INVENTORY_ROUTE_COUNT:
         errors.append("inventory_route_count_not_220")
-    if len(set(route_ids)) != len(route_ids):
+    if len(set(raw_route_ids)) != len(raw_route_ids) or len(set(route_ids)) != len(route_ids):
         errors.append("inventory_duplicate_route_id")
 
     split_counts: Dict[str, int] = {}
@@ -366,7 +382,10 @@ def admit_b2d220_route(
         elif score < float(min_route_score):
             reasons.append("route_score_below_minimum")
         for field in HARD_INFRACTION_FIELDS:
-            value = record.get(field, route_result.get(field))
+            infractions_block = record.get("infractions")
+            if not _is_mapping(infractions_block):
+                infractions_block = route_result.get("infractions")
+            value = record.get(field, infractions_block.get(field) if _is_mapping(infractions_block) else route_result.get(field))
             if _nonempty_violation(value):
                 reasons.append("hard_infraction:%s" % field)
         if _has_infrastructure_failure(route_result, record):
@@ -394,8 +413,12 @@ def admit_b2d220_route(
     for field in HARD_INFRACTION_FIELDS + ("min_speed_infractions",):
         if record is not None and field in record:
             infractions[field] = record[field]
+        elif record is not None and _is_mapping(record.get("infractions")) and field in record["infractions"]:
+            infractions[field] = record["infractions"][field]
         elif field in route_result:
             infractions[field] = route_result[field]
+        elif _is_mapping(route_result.get("infractions")) and field in route_result["infractions"]:
+            infractions[field] = route_result["infractions"][field]
 
     return {
         "schema_version": SCHEMA_VERSION,
