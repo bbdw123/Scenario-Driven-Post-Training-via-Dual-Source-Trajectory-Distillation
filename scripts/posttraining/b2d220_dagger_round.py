@@ -113,6 +113,9 @@ def validate_collection_plan(
     _check_routes("collection", train_routes, "train_seed", lookup, reasons)
     if plan.get("collection_split") != "train_seed":
         reasons.append("collection_split_not_train_seed")
+    roles = set(_strings(plan.get("collection_roles")))
+    if "teacher_takeover" not in roles:
+        reasons.append("teacher_takeover_collection_missing")
 
     validation_routes = _strings(plan.get("validation_route_ids"))
     expected_validation = [
@@ -139,6 +142,8 @@ def validate_collection_plan(
             reasons.append("round_one_anchor_not_official_m0")
         if plan.get("previous_selected_checkpoint_sha256") is not None:
             reasons.append("round_one_has_previous_checkpoint")
+        if "m0_anchor" not in roles:
+            reasons.append("round_one_m0_anchor_collection_missing")
     else:
         previous_sha = plan.get("previous_selected_checkpoint_sha256")
         if not _sha(previous_sha) or previous_sha != checkpoint:
@@ -223,6 +228,19 @@ def validate_dagger_round(
             reasons.append("pool_new_episode_ids_not_accepted")
         if set(new_ids) & set(prior_ids):
             reasons.append("pool_reuses_prior_episode")
+        new_role_counts = _mapping(pool.get("new_role_counts"))
+        if not new_role_counts:
+            reasons.append("pool_new_role_counts_missing")
+        else:
+            try:
+                teacher_count = int(new_role_counts.get("teacher_takeover", 0))
+                anchor_count = int(new_role_counts.get("m0_anchor", 0))
+            except (TypeError, ValueError):
+                teacher_count = anchor_count = 0
+            if teacher_count < 1:
+                reasons.append("pool_new_teacher_takeover_missing")
+            if round_index == 1 and anchor_count < 1:
+                reasons.append("pool_new_m0_anchor_missing")
 
     training = _mapping(record.get("training"))
     _status(training, "complete", reasons, "training")

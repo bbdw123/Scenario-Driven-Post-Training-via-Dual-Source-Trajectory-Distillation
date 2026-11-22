@@ -38,6 +38,7 @@ def _plan(inventory, round_index=1):
         "previous_selected_checkpoint_sha256": None if round_index == 1 else CHECKPOINT,
         "collection_split": "train_seed",
         "collection_route_ids": _split_ids(inventory, "train_seed")[:2],
+        "collection_roles": ["teacher_takeover", "m0_anchor"] if round_index == 1 else ["teacher_takeover"],
         "validation_route_ids": _split_ids(inventory, "iterative_validation"),
         "holdout_route_ids": _split_ids(inventory, "frozen_holdout"),
         "drive_mode": "shadow",
@@ -57,18 +58,31 @@ def _round(inventory, round_index=1):
         "student_rollout": {
             "status": "complete",
             "student_checkpoint_sha256": CHECKPOINT,
-            "episode_ids": ["episode-r%02d-a" % round_index],
+            "episode_ids": [
+                "episode-r%02d-teacher" % round_index,
+                "episode-r%02d-anchor" % round_index,
+            ],
         },
         "teacher_supervision": {
             "status": "complete",
-            "episode_ids": ["episode-r%02d-a" % round_index],
+            "episode_ids": ["episode-r%02d-teacher" % round_index],
         },
         "pool": {
             "status": "frozen",
             "source_checkpoint_sha256": CHECKPOINT,
-            "accepted_episode_ids": ["episode-r%02d-a" % round_index],
-            "new_episode_ids": ["episode-r%02d-a" % round_index],
+            "accepted_episode_ids": [
+                "episode-r%02d-teacher" % round_index,
+                "episode-r%02d-anchor" % round_index,
+            ],
+            "new_episode_ids": [
+                "episode-r%02d-teacher" % round_index,
+                "episode-r%02d-anchor" % round_index,
+            ],
             "prior_episode_ids": [],
+            "new_role_counts": {
+                "teacher_takeover": 1,
+                "m0_anchor": 1 if round_index == 1 else 0,
+            },
         },
         "training": {
             "status": "complete",

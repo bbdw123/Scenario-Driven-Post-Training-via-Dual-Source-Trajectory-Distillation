@@ -117,7 +117,9 @@ episode_role=anchor
 
 ### DAgger 轮次
 
-第一轮以 B2D M0 学生为输入。完成训练池入池和训练后，验证路线只用于纯学生选择。若验证结果仍显示困难场景没有改善，下一轮必须使用上一轮选定的学生 checkpoint 在 `train_seed` 上重新 rollout，再采集新的 Teacher 纠正 episode。
+第一轮是 **M0 学生 rollout 加 Teacher 纠正的 DAgger 轮次**。M0 学生先在 `train_seed` 上自主运行，Teacher 只在困难状态接管并记录纠正目标。同时从 M0 正常自主行为建立 `m0_anchor` 保持池。第一轮必须同时具备 `teacher_takeover` 和 `m0_anchor` 两类数据，不能只采 Teacher，也不能让 Teacher 代替学生跑完整路线。
+
+完成第一轮训练后，验证路线只用于纯学生选择。若验证结果仍显示困难场景没有改善，下一轮必须使用上一轮选定的学生 checkpoint 在 `train_seed` 上重新 rollout，再采集新的 Teacher 纠正 episode。M0 保持池作为冻结锚点继续保留，不因后续学生变化而改写。
 
 每个后续轮次都需要独立的 collection plan、rollout、Teacher supervision、pool snapshot、dataset manifest、训练结果和纯学生验证结果。旧轮次 raw 和冻结 dataset 只读保留。累计轮次用于 imitation，当前轮次用于当前轮监督或 preference。只在旧数据上增加 epoch 不构成新的 DAgger 轮次。
 

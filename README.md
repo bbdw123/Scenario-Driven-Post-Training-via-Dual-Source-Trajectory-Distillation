@@ -38,6 +38,10 @@ new DAgger round. The frozen holdout remains untouched until the final
 checkpoint is sealed. See `docs/B2D220_DAGGER_ROUND_PROTOCOL_20261122.zh.md`
 and `scripts/posttraining/b2d220_dagger_round.py`.
 
+Round 1 combines autonomous M0 rollouts with real Teacher takeovers and a
+separate M0 anchor pool. Teacher control is recorded only for difficult states
+and never replaces the student route or the pure-student evaluation.
+
 ## B2D220 training-pool admission
 
 The B2D220 gate is isolated from the existing `competition_v1` pool logic. It

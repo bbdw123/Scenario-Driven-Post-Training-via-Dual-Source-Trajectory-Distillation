@@ -19,6 +19,7 @@
 - `input_student_checkpoint_sha256`
 - `previous_selected_checkpoint_sha256`
 - `collection_route_ids`
+- `collection_roles`
 - `validation_route_ids`
 - `holdout_route_ids`
 - `collection_split=train_seed`
@@ -31,6 +32,8 @@
 - `is_new_student_rollout=true`
 
 第一轮的输入是官方 M0。后续轮次的输入必须等于上一轮 promotion gate 选出的学生 checkpoint。若输入 checkpoint 没有变化，或者没有新的 rollout ID，不能宣称进入新的 DAgger 轮次。
+
+第一轮的 `collection_roles` 必须同时包含 `teacher_takeover` 和 `m0_anchor`。前者表示 M0 学生遇到困难时由 Teacher 真实接管并记录纠正目标，后者表示 M0 学生正常自主行为的原生规划目标。Teacher 不替代学生运行整条路线，M0 anchor 也不能通过 Teacher 纠正池接口入池。
 
 ## Episode 入池
 
