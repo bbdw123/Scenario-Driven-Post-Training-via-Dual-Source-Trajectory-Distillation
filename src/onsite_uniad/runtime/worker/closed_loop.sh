@@ -386,14 +386,14 @@ else:
 print("route_input_preparation=", result)
 PYROUTE
 
-"$PY" - "$ROUTES_FILE" "$RUN/asset_metadata.json" "$CHECKPOINT" "$CHECKPOINT_SHA256" "$ROUTE" "$ONSITE_ROUTE_XML" "$VARIANT" "$DRIVE_MODE" "$GENERATOR_VERSION" "$BLOCKED_GAME_SECONDS" "$BLOCKED_MIN_SPEED_MPS" "$BLOCKED_RULE_KIND" "$SENSOR_TAP_HZ" "$ONSITE_HEAVY_CAPTURE_HZ" <<'PY'
+"$PY" - "$ROUTES_FILE" "$RUN/asset_metadata.json" "$CHECKPOINT" "$CHECKPOINT_SHA256" "$ROUTE" "$ONSITE_ROUTE_XML" "${ONSITE_ROUTE_SOURCE_KIND:-configured_project_source}" "$VARIANT" "$DRIVE_MODE" "$GENERATOR_VERSION" "$BLOCKED_GAME_SECONDS" "$BLOCKED_MIN_SPEED_MPS" "$BLOCKED_RULE_KIND" "$SENSOR_TAP_HZ" "$ONSITE_HEAVY_CAPTURE_HZ" <<'PY'
 import json
 import pathlib
 import sys
 import os
 import xml.etree.ElementTree as ET
 
-route_file, metadata_file, checkpoint, checkpoint_sha256, route_id, route_source, runner_variant, drive_mode, generator_version, blocked_seconds, blocked_min_speed, blocked_rule, runtime_hz, heavy_hz = sys.argv[1:]
+route_file, metadata_file, checkpoint, checkpoint_sha256, route_id, route_source, route_source_kind, runner_variant, drive_mode, generator_version, blocked_seconds, blocked_min_speed, blocked_rule, runtime_hz, heavy_hz = sys.argv[1:]
 route = ET.parse(route_file).getroot().find('.//route')
 if route is None or route.get('id') != route_id:
     raise SystemExit('metadata_route_selection_failed')
@@ -423,6 +423,7 @@ metadata = {
     'runtime_hz': float(runtime_hz),
     'heavy_hz': float(heavy_hz),
     'route_source': route_source,
+    'route_source_kind': route_source_kind,
     'capture': {
         'features': 'enabled_if_requested',
         'native_capture_profile': os.environ.get('ONSITE_CAPTURE_PROFILE', 'compact'),
