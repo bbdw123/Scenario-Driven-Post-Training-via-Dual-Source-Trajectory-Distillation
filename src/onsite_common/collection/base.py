@@ -31,7 +31,7 @@ class CollectionRequest:
     results_dir: Optional[Path] = None
     logs_dir: Optional[Path] = None
     route_xml: Optional[Path] = None
-    runner_variant: str = "amp_mixed"
+    runner_variant: str = "optimized_tf32"
     agent_blocked_game_seconds: Optional[int] = None
     agent_blocked_min_speed_mps: Optional[float] = None
     agent_blocked_rule_kind: Optional[str] = None

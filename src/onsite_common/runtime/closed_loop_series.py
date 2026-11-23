@@ -43,7 +43,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--source", choices=("b2d", "a", "b"), required=True)
     p.add_argument("--route-pool", choices=tuple(POOL_PATHS),
                    default="uniad_27_train",
-                   help="named Stage-1/B2D220 route manifest; default is UniAD 27-family train_seed")
+                   help="named Stage-1/B2D220 route manifest; default is the final-submission UniAD train prior")
     p.add_argument("--route-id", action="append", dest="routes",
                    help="explicit route subset; absent for Stage-1 B2D uses the selected pool train_seed")
     p.add_argument("--max-routes", type=int,

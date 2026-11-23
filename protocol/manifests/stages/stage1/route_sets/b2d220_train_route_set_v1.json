@@ -1,0 +1,1344 @@
+{
+  "capture_allowed": true,
+  "dataset": "b2d220",
+  "evaluator_namespace": "b2d_native",
+  "family_count": 42,
+  "model": "uniad",
+  "pool_name": "b2d220_train",
+  "project_seed": 20260913,
+  "roles": {
+    "frozen_holdout": [
+      {
+        "route_id": "18907",
+        "scenario_family": "Accident",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "19207",
+        "scenario_family": "Accident",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "31124",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "31045",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "13231",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18857",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18512",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18490",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "30008",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "29629",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "29856",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "26723",
+        "scenario_family": "ControlLoss",
+        "split_role": "frozen_holdout",
+        "town": "Town15"
+      },
+      {
+        "route_id": "32517",
+        "scenario_family": "ControlLoss",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "23604",
+        "scenario_family": "ControlLoss",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "35907",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "36360",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "17921",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18027",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18073",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "27392",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town11"
+      },
+      {
+        "route_id": "22651",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "29073",
+        "scenario_family": "HazardAtSideLane",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "21188",
+        "scenario_family": "HazardAtSideLaneTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "21102",
+        "scenario_family": "HazardAtSideLaneTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3816",
+        "scenario_family": "HighwayCutIn",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "12",
+        "scenario_family": "InterurbanActorFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "37969",
+        "scenario_family": "MergerIntoSlowTrafficV2",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "7616",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "27005",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town03"
+      },
+      {
+        "route_id": "9218",
+        "scenario_family": "OppositeVehicleTakingPriority",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "19753",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "25774",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town11"
+      },
+      {
+        "route_id": "22622",
+        "scenario_family": "ParkingExit",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "4619",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "4734",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "34391",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "22331",
+        "scenario_family": "StaticCutIn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "27823",
+        "scenario_family": "T_Junction",
+        "split_role": "frozen_holdout",
+        "town": "Town15"
+      },
+      {
+        "route_id": "16529",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "15612",
+        "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "31654",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "10255",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "frozen_holdout",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3740",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "frozen_holdout",
+        "town": "Town13"
+      },
+      {
+        "route_id": "27297",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "frozen_holdout",
+        "town": "Town11"
+      }
+    ],
+    "iterative_validation": [
+      {
+        "route_id": "19186",
+        "scenario_family": "Accident",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "19324",
+        "scenario_family": "Accident",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "25783",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town04"
+      },
+      {
+        "route_id": "18868",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2520",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "30283",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "route_id": "24758",
+        "scenario_family": "ControlLoss",
+        "split_role": "iterative_validation",
+        "town": "Town07"
+      },
+      {
+        "route_id": "17892",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "21009",
+        "scenario_family": "HazardAtSideLaneTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "23697",
+        "scenario_family": "HighwayCutIn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "28",
+        "scenario_family": "InterurbanActorFlow",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "26828",
+        "scenario_family": "InvadingTurn",
+        "split_role": "iterative_validation",
+        "town": "Town15"
+      },
+      {
+        "route_id": "24151",
+        "scenario_family": "MergerIntoSlowTraffic",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "route_id": "36792",
+        "scenario_family": "MergerIntoSlowTrafficV2",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "route_id": "37447",
+        "scenario_family": "MergerIntoSlowTrafficV2",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "7456",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "7230",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "8859",
+        "scenario_family": "OppositeVehicleTakingPriority",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "19486",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "21546",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "26153",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town15"
+      },
+      {
+        "route_id": "24693",
+        "scenario_family": "ParkingCrossingPedestrian",
+        "split_role": "iterative_validation",
+        "town": "Town15"
+      },
+      {
+        "route_id": "18344",
+        "scenario_family": "ParkingCutIn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "22584",
+        "scenario_family": "ParkingExit",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "26537",
+        "scenario_family": "ParkingExit",
+        "split_role": "iterative_validation",
+        "town": "Town15"
+      },
+      {
+        "route_id": "13674",
+        "scenario_family": "PedestrianCrossing",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "17615",
+        "scenario_family": "SequentialLaneChange",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "4027",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "4582",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "35330",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "route_id": "5423",
+        "scenario_family": "SignalizedJunctionRightTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3502",
+        "scenario_family": "StaticCutIn",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "route_id": "25134",
+        "scenario_family": "T_Junction",
+        "split_role": "iterative_validation",
+        "town": "Town10HD"
+      },
+      {
+        "route_id": "28180",
+        "scenario_family": "T_Junction",
+        "split_role": "iterative_validation",
+        "town": "Town11"
+      },
+      {
+        "route_id": "16522",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "27916",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "iterative_validation",
+        "town": "Town05"
+      },
+      {
+        "route_id": "15102",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "27787",
+        "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+        "split_role": "iterative_validation",
+        "town": "Town11"
+      },
+      {
+        "route_id": "31938",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "route_id": "31736",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "iterative_validation",
+        "town": "Town13"
+      },
+      {
+        "route_id": "9646",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "10793",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "11333",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "iterative_validation",
+        "town": "Town12"
+      },
+      {
+        "route_id": "25612",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "iterative_validation",
+        "town": "Town05"
+      }
+    ],
+    "train_seed": [
+      {
+        "route_id": "25215",
+        "scenario_family": "Accident",
+        "split_role": "train_seed",
+        "town": "Town15"
+      },
+      {
+        "route_id": "25169",
+        "scenario_family": "Accident",
+        "split_role": "train_seed",
+        "town": "Town05"
+      },
+      {
+        "route_id": "24906",
+        "scenario_family": "Accident",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "route_id": "19359",
+        "scenario_family": "Accident",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "30596",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "31100",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "30691",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "30939",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "25727",
+        "scenario_family": "AccidentTwoWays",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "route_id": "12791",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "12933",
+        "scenario_family": "BlockedIntersection",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18647",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18551",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24497",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town06"
+      },
+      {
+        "route_id": "24622",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "route_id": "24955",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "route_id": "18777",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18543",
+        "scenario_family": "ConstructionObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "30202",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "30313",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "29770",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "2614",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "29893",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "29538",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "2608",
+        "scenario_family": "ConstructionObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "23469",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "23470",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "23199",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "33202",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "23299",
+        "scenario_family": "ControlLoss",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "35418",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "35623",
+        "scenario_family": "CrossingBicycleFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18160",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "17965",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2460",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "18174",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "17749",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "17853",
+        "scenario_family": "DynamicObjectCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "11658",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "11738",
+        "scenario_family": "EnterActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24721",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "train_seed",
+        "town": "Town01"
+      },
+      {
+        "route_id": "22983",
+        "scenario_family": "HardBreakRoute",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "29183",
+        "scenario_family": "HazardAtSideLane",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "28387",
+        "scenario_family": "HazardAtSideLane",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "20999",
+        "scenario_family": "HazardAtSideLaneTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "25613",
+        "scenario_family": "HazardAtSideLaneTwoWays",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "route_id": "21411",
+        "scenario_family": "HazardAtSideLaneTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "21037",
+        "scenario_family": "HazardAtSideLaneTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2299",
+        "scenario_family": "HighwayCutIn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "23842",
+        "scenario_family": "HighwayCutIn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "4",
+        "scenario_family": "InterurbanActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24",
+        "scenario_family": "InterurbanActorFlow",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2797",
+        "scenario_family": "InvadingTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2787",
+        "scenario_family": "InvadingTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "26023",
+        "scenario_family": "MergerIntoSlowTraffic",
+        "split_role": "train_seed",
+        "town": "Town06"
+      },
+      {
+        "route_id": "24162",
+        "scenario_family": "MergerIntoSlowTrafficV2",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24099",
+        "scenario_family": "MergerIntoSlowTrafficV2",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "37391",
+        "scenario_family": "MergerIntoSlowTrafficV2",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "37223",
+        "scenario_family": "MergerIntoSlowTrafficV2",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "7157",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "26872",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "route_id": "7165",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "6951",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "6999",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "26990",
+        "scenario_family": "NonSignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "route_id": "34183",
+        "scenario_family": "NonSignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "7841",
+        "scenario_family": "NonSignalizedJunctionRightTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "6673",
+        "scenario_family": "OppositeVehicleRunningRedLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "9395",
+        "scenario_family": "OppositeVehicleTakingPriority",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "9102",
+        "scenario_family": "OppositeVehicleTakingPriority",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "9196",
+        "scenario_family": "OppositeVehicleTakingPriority",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "19832",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "19681",
+        "scenario_family": "ParkedObstacle",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "2667",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "25753",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "route_id": "25986",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "route_id": "21503",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "21496",
+        "scenario_family": "ParkedObstacleTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24519",
+        "scenario_family": "ParkingCrossingPedestrian",
+        "split_role": "train_seed",
+        "town": "Town05"
+      },
+      {
+        "route_id": "24416",
+        "scenario_family": "ParkingCutIn",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "route_id": "24679",
+        "scenario_family": "ParkingCutIn",
+        "split_role": "train_seed",
+        "town": "Town05"
+      },
+      {
+        "route_id": "22606",
+        "scenario_family": "ParkingExit",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "22590",
+        "scenario_family": "ParkingExit",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "26365",
+        "scenario_family": "ParkingExit",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "route_id": "2724",
+        "scenario_family": "ParkingExit",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "14382",
+        "scenario_family": "PedestrianCrossing",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "17564",
+        "scenario_family": "SequentialLaneChange",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "24207",
+        "scenario_family": "SequentialLaneChange",
+        "split_role": "train_seed",
+        "town": "Town06"
+      },
+      {
+        "route_id": "4721",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "4621",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "334",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town07"
+      },
+      {
+        "route_id": "4104",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "4183",
+        "scenario_family": "SignalizedJunctionLeftTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "34867",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "34436",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "35243",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "28147",
+        "scenario_family": "SignalizedJunctionLeftTurnEnterFlow",
+        "split_role": "train_seed",
+        "town": "Town10HD"
+      },
+      {
+        "route_id": "27043",
+        "scenario_family": "SignalizedJunctionRightTurn",
+        "split_role": "train_seed",
+        "town": "Town15"
+      },
+      {
+        "route_id": "24948",
+        "scenario_family": "SignalizedJunctionRightTurn",
+        "split_role": "train_seed",
+        "town": "Town07"
+      },
+      {
+        "route_id": "3483",
+        "scenario_family": "StaticCutIn",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "22535",
+        "scenario_family": "StaticCutIn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "22531",
+        "scenario_family": "StaticCutIn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "27994",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town11"
+      },
+      {
+        "route_id": "28008",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town05"
+      },
+      {
+        "route_id": "27907",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town03"
+      },
+      {
+        "route_id": "24944",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town02"
+      },
+      {
+        "route_id": "25051",
+        "scenario_family": "T_Junction",
+        "split_role": "train_seed",
+        "town": "Town01"
+      },
+      {
+        "route_id": "16542",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "27870",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town04"
+      },
+      {
+        "route_id": "16486",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "16502",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "16508",
+        "scenario_family": "VanillaNonSignalizedTurn",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "17280",
+        "scenario_family": "VanillaNonSignalizedTurnEncounterStopsign",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "14955",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "15071",
+        "scenario_family": "VanillaSignalizedTurnEncounterGreenLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "16390",
+        "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "15483",
+        "scenario_family": "VanillaSignalizedTurnEncounterRedLight",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "21994",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "21992",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "3475",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "26370",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "train_seed",
+        "town": "Town15"
+      },
+      {
+        "route_id": "32221",
+        "scenario_family": "VehicleOpensDoorTwoWays",
+        "split_role": "train_seed",
+        "town": "Town13"
+      },
+      {
+        "route_id": "10364",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "10220",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "10089",
+        "scenario_family": "VehicleTurningRoute",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "11215",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "11177",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "10791",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "10552",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "11010",
+        "scenario_family": "VehicleTurningRoutePedestrian",
+        "split_role": "train_seed",
+        "town": "Town12"
+      },
+      {
+        "route_id": "469",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "train_seed",
+        "town": "Town15"
+      },
+      {
+        "route_id": "25538",
+        "scenario_family": "YieldToEmergencyVehicle",
+        "split_role": "train_seed",
+        "town": "Town04"
+      }
+    ]
+  },
+  "schema_version": "b2d220_route_set_v1",
+  "source_sha256": {
+    "protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json": "87281f1f7c01579e8917aaf3d20b8d867fa4712686a0096a0604a7dc754ae8e8"
+  },
+  "split_algorithm": "official_xml_family_stratified_global_quota_v1",
+  "status": "canonical_train_validation_holdout",
+  "training_allowed": true
+}

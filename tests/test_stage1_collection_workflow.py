@@ -67,7 +67,7 @@ def test_uniad_profile_defaults_to_b_takeover_collection():
     request = _preview(UNIAD, "--route-id", "6601", "--route-id", "6605")
     assert (request["stage"], request["source"], request["drive_mode"]) == (
         "stage1", "b", "shadow")
-    assert request["route_pool"] is None
+    assert request["route_pool"] == "uniad_27_train"
     assert [route["route_id"] for route in request["routes"]] == ["6601", "6605"]
     assert request["takeover_mode"] == "teacher_2s"
     assert request["collect_data"] is True
@@ -119,7 +119,7 @@ def test_uniad_profile_accepts_positional_batch_id_for_resume():
     assert request["source"] == "b"
     assert request["drive_mode"] == "shadow"
     assert request["takeover_mode"] == "teacher_2s"
-    assert request["route_pool"] is None
+    assert request["route_pool"] == "uniad_27_train"
 
 
 def test_uniad_profile_exposes_one_line_safe_stop():

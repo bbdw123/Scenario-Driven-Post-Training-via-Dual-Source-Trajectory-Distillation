@@ -14,6 +14,7 @@ from src.onsite_common.posttraining.engine.checkpoints import sha256_file
 
 POOL_PATHS = {
     "uniad_27_train": stage1_selection.RELATIVE,
+    "b2d220_train": "protocol/manifests/stages/stage1/route_sets/b2d220_train_route_set_v1.json",
     "vad_failure_prior": "protocol/manifests/stages/stage1/route_sets/vad_stage1_route_set_v1.json",
 }
 VAD_FAMILIES = "protocol/manifests/stages/stage1/families/vad_stage1_family_set_v1.json"
@@ -74,6 +75,53 @@ def build_vad_failure_prior(root: Path) -> dict[str, Any]:
     }
 
 
+def build_b2d220_train(root: Path) -> dict[str, Any]:
+    root = Path(root).resolve()
+    path = root / INVENTORY
+    inventory = json.loads(path.read_text(encoding="utf-8"))
+    if (inventory.get("schema_version") != "b2d220_official_v004_inventory_v2"
+            or inventory.get("dataset") != "b2d220"
+            or inventory.get("inventory", {}).get("total_routes") != 220):
+        raise ValueError("canonical B2D220 inventory is invalid")
+    roles: dict[str, list[dict[str, Any]]] = {key: [] for key in ROLE_KEYS}
+    for family in inventory.get("families", []):
+        family_name = family.get("family")
+        for assignment in family.get("assignments", []):
+            route_id = assignment.get("route_id")
+            split = assignment.get("split")
+            if split not in roles or not isinstance(route_id, str):
+                raise ValueError("canonical B2D220 assignment is invalid")
+            detail = next((item for item in inventory["inventory"]["families"][family_name]
+                           if item["route_id"] == route_id), None)
+            if detail is None:
+                raise ValueError("canonical B2D220 route identity is missing: " + route_id)
+            roles[split].append({"route_id": route_id,
+                                 "scenario_family": family_name,
+                                 "town": detail["town"],
+                                 "split_role": split})
+    expected = {"train_seed": 132, "iterative_validation": 44, "frozen_holdout": 44}
+    if {key: len(value) for key, value in roles.items()} != expected:
+        raise ValueError("canonical B2D220 split counts are invalid")
+    route_ids = [item["route_id"] for rows in roles.values() for item in rows]
+    if len(route_ids) != 220 or len(set(route_ids)) != 220:
+        raise ValueError("canonical B2D220 route IDs are not unique")
+    return {
+        "schema_version": "b2d220_route_set_v1",
+        "pool_name": "b2d220_train",
+        "model": "uniad",
+        "dataset": "b2d220",
+        "status": "canonical_train_validation_holdout",
+        "capture_allowed": True,
+        "training_allowed": True,
+        "family_count": inventory["inventory"]["family_count"],
+        "split_algorithm": inventory["split_policy"]["name"],
+        "project_seed": inventory["split_policy"]["seed"],
+        "evaluator_namespace": "b2d_native",
+        "source_sha256": {INVENTORY: sha256_file(path)},
+        "roles": roles,
+    }
+
+
 def load(root: Path, pool_name: str) -> tuple[dict[str, Any], Path]:
     """Return a validated fixed pool and its physical manifest path."""
     relative = POOL_PATHS.get(pool_name)
@@ -82,7 +130,12 @@ def load(root: Path, pool_name: str) -> tuple[dict[str, Any], Path]:
             pool_name, ",".join(sorted(POOL_PATHS))))
     root = Path(root).resolve()
     path = root / relative
-    if pool_name == "uniad_27_train":
+    if pool_name == "b2d220_train":
+        observed = json.loads(path.read_text(encoding="utf-8"))
+        expected = build_b2d220_train(root)
+        if observed != expected:
+            raise ValueError("canonical B2D220 route set differs from inventory")
+    elif pool_name == "uniad_27_train":
         observed = stage1_selection.load(root)
         if (observed.get("model") != "uniad" or observed.get("dataset") != "b2d220" or
                 observed.get("capture_allowed") is not True or
