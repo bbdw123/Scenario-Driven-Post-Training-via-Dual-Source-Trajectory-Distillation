@@ -7,12 +7,12 @@ bash src/onsite_uniad/workflows/stage1/collection/collect.sh \
   --route-id 6601 --route-id 6605 --series-id b-ROUND-BATCH
 ~~~
 
-默认参数沿用最终提交材料的 stage1、source=b、drive-mode=shadow、takeover-mode=teacher_2s、workers=2。B2D 0.0.4 路线通过显式 `--route-file` 和 XML SHA 绑定，Teacher 采集显式使用 `--capture-profile planner_replay`。保持池必须显式使用纯学生、M0 anchor 和 raw 采集，例如：
+默认参数沿用最终提交材料的 stage1、source=b、drive-mode=shadow、takeover-mode=teacher_2s、workers=2，采集 profile 为轻量 `compact`。B2D 0.0.4 路线通过显式 `--route-file` 和 XML SHA 绑定。需要精确 PlanningHead 原生输入时，才显式加入 `--capture-profile planner_replay`。保持池必须显式使用纯学生、M0 anchor 和 raw 采集，例如：
 
 ~~~bash
 bash src/onsite_uniad/workflows/stage1/collection/collect.sh \
   --drive-mode uniad --takeover-mode off --collect-data \
-  --capture-profile planner_replay --episode-role anchor \
+  --capture-profile compact --episode-role anchor \
   --route-id 19359 --route-id 19186 --series-id b2d-m0-anchor-ROUND
 ~~~
 

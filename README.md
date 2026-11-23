@@ -17,7 +17,7 @@ Raw sensor episodes, camera data, model checkpoints, caches, full experiment log
 
 The B2D220 protocol uses the official Bench2Drive v0.0.4 route XML as its only route source. The XML contains 220 unique routes and 42 observed scenario types. The canonical inventory applies a deterministic family-stratified allocation with global targets of 132 `train_seed`, 44 `iterative_validation` and 44 `frozen_holdout` routes. Train, validation and frozen holdout identities must be populated from this inventory before collection.
 
-The Stage-1 B2D adapter preserves the final-submission `source=b` training identity and binds the official B2D XML through its route-source kind and SHA. The canonical `b2d220_train` route set is kept as an independent 220-route contract. The final-submission `optimized_tf32` default and explicit `planner_replay` captures remain unchanged.
+The Stage-1 B2D adapter preserves the final-submission `source=b` training identity and binds the official B2D XML through its route-source kind and SHA. The canonical `b2d220_train` route set is kept as an independent 220-route contract. Collection defaults to the final-material lightweight `compact` capture. `planner_replay` remains an explicit opt-in for training contracts that require native PlanningHead replay inputs.
 
 ## Training entrypoint
 
