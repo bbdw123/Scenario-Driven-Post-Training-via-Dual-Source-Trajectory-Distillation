@@ -14,6 +14,7 @@ MAP_OVERRIDE=${8:?CARLA map override}
 PYTHONPATH="$ROOT" "$ROOT/env/uniad-py38/bin/python" - "$ROOT" "${7:?route id}" "$MAP_OVERRIDE" "${5:?run directory}" <<'PYMAP'
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 from src.onsite_common.data_contract.raw.map_assets import (
@@ -374,7 +375,8 @@ from src.onsite_common.experiments.identity import RunPaths
 from src.onsite_common.runtime.route_input import prepare_explicit_route, prepare_selected_route
 root, run, source, selected, route_id, map_asset, report = sys.argv[1:]
 paths = RunPaths.from_active_dir(Path(root), Path(run))
-if paths.identity.source == "b2d":
+if (paths.identity.source == "b2d"
+        or os.environ.get("ONSITE_ROUTE_SOURCE_KIND") == "official_b2d_v004_xml"):
     result = prepare_explicit_route(
         Path(selected), Path(source), route_id, Path(root), map_asset, Path(report),
         source_kind="official_b2d_v004_xml")
