@@ -25,8 +25,8 @@ require_route_map_asset(root, asset, town, route_id)
 run = Path(run_text)
 run = (run if run.is_absolute() else root / run).resolve()
 paths = RunPaths.from_active_dir(root, run)
-if asset.startswith('/Game/Carla/') and paths.identity.source != 'b':
-    raise ValueError('native CARLA worker requires official B source')
+if asset.startswith('/Game/Carla/') and paths.identity.source not in ('b', 'b2d'):
+    raise ValueError('native CARLA worker requires official B or B2D source')
 snapshot = paths.experiment_dir / 'resolved_config.json'
 if snapshot.is_symlink() or not snapshot.is_file():
     raise ValueError('worker requires the owned frozen resolved config')
