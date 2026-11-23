@@ -4,6 +4,7 @@ set -Eeuo pipefail
 # Canonical closed-loop worker. Paths may be absolute or relative to ROOT, but
 # are normalized once so a worker can never create ROOT/ROOT/... directories.
 ROOT=$(realpath "${1:?task root}")
+EVALUATOR_LD_LIBRARY_PATH=${LD_LIBRARY_PATH-}
 export ONSITE_PROJECT_ROOT="$ROOT"
 [[ -z "${ONSITE_SCENARIO_CONTROL_PROFILE+x}${ONSITE_SCENARIO_CONTROL_BINDING+x}" ]] || {
   echo "CLOSED_LOOP_WORKER_ERROR: retired scenario control environment is forbidden" >&2
@@ -366,13 +367,21 @@ ET.ElementTree(selected).write(dst, encoding='utf-8', xml_declaration=True)
 print(f'route_selection=PASS id={route_id} town={matches[0].get("town")}')
 PY
 
-PYTHONPATH="$ROOT" "$PY" - "$ROOT" "$ONSITE_ROUTE_XML" "$ROUTES_FILE" "$ROUTE" "$MAP_OVERRIDE" "$OUT/route_input_preparation.json" <<'PYROUTE'
+PYTHONPATH="$ROOT" "$PY" - "$ROOT" "$RUN" "$ONSITE_ROUTE_XML" "$ROUTES_FILE" "$ROUTE" "$MAP_OVERRIDE" "$OUT/route_input_preparation.json" <<'PYROUTE'
 import sys
 from pathlib import Path
-from src.onsite_common.runtime.route_input import prepare_selected_route
-root, source, selected, route_id, map_asset, report = sys.argv[1:]
-print("route_input_preparation=", prepare_selected_route(
-    Path(selected), Path(source), route_id, Path(root), map_asset, Path(report)))
+from src.onsite_common.experiments.identity import RunPaths
+from src.onsite_common.runtime.route_input import prepare_explicit_route, prepare_selected_route
+root, run, source, selected, route_id, map_asset, report = sys.argv[1:]
+paths = RunPaths.from_active_dir(Path(root), Path(run))
+if paths.identity.source == "b2d":
+    result = prepare_explicit_route(
+        Path(selected), Path(source), route_id, Path(root), map_asset, Path(report),
+        source_kind="official_b2d_v004_xml")
+else:
+    result = prepare_selected_route(
+        Path(selected), Path(source), route_id, Path(root), map_asset, Path(report))
+print("route_input_preparation=", result)
 PYROUTE
 
 "$PY" - "$ROUTES_FILE" "$RUN/asset_metadata.json" "$CHECKPOINT" "$CHECKPOINT_SHA256" "$ROUTE" "$ONSITE_ROUTE_XML" "$VARIANT" "$DRIVE_MODE" "$GENERATOR_VERSION" "$BLOCKED_GAME_SECONDS" "$BLOCKED_MIN_SPEED_MPS" "$BLOCKED_RULE_KIND" "$SENSOR_TAP_HZ" "$ONSITE_HEAVY_CAPTURE_HZ" <<'PY'
@@ -585,6 +594,11 @@ export EVALUATOR_NAMESPACE=b2d_proxy GENERATOR_VERSION="$GENERATOR_VERSION"
 
 # carla_runtime.sh sources runtime.env, which may replace PYTHONPATH. Keep the
 # project package importable when the evaluator executes from the official repo.
+if [[ -n "$EVALUATOR_LD_LIBRARY_PATH" ]]; then
+  export LD_LIBRARY_PATH="$EVALUATOR_LD_LIBRARY_PATH"
+else
+  unset LD_LIBRARY_PATH
+fi
 export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 cd "$REPO"
 if [[ "$VARIANT" == amp_mixed || "$VARIANT" == optimized_tf32 ]]; then
