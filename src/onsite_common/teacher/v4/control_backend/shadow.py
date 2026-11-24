@@ -995,11 +995,16 @@ def _shift_static_obstacle_route(
         entry_begins = (begin,) if recovery or latest_begin <= begin else tuple(dict.fromkeys((
             begin, min(begin + lane_width_m, latest_begin), latest_begin,
         )))
-        return_lengths = (math.ceil(transition_m) + lane_width_m,
-                          *np.linspace(transition_m, minimum_return, 9))
+        return_lengths = tuple(dict.fromkeys((
+            math.ceil(transition_m) + lane_width_m,
+            *np.linspace(transition_m, minimum_return, 9),
+        )))
         found = False
         for entry_begin in entry_begins:
             entry_first = max(start, int(np.searchsorted(arc, entry_begin)) - 1)
+            # Lane connectivity depends only on the transition intervals on
+            # this side of the route. Each distinct curve still gets a body check.
+            lane_connections = {}
             for fraction in lateral_fractions:
                 for order in ((2, 3, 5, 7, 10) if _body_checked_entry else (3, 5, 7, 10)):
                     for return_m in return_lengths:
@@ -1010,9 +1015,12 @@ def _shift_static_obstacle_route(
                                 continue
                             last = min(len(base) - 1, int(np.searchsorted(arc, end)) + 1)
                             segment_arc = arc[entry_first:last + 1]
-                            if not _detour_lane_connections_are_usable(
+                            interval = (return_start, end)
+                            if interval not in lane_connections:
+                                lane_connections[interval] = _detour_lane_connections_are_usable(
                                     planner, entry_first, segment_arc, entry_begin,
-                                    before, return_start, end, side):
+                                    before, return_start, end, side)
+                            if not lane_connections[interval]:
                                 continue
                             factor = blend(
                                 (segment_arc - entry_begin) / (before - entry_begin),
