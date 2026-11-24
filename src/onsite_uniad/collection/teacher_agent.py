@@ -79,11 +79,11 @@ class OfficialTeacherV4Agent(TeacherV4Planner):
                     + start.y - scale * radius * math.log(math.tan((90 + x) * math.pi / 360)),
                 ]
             result, info, status, message = fsolve(equations, [0., 0.], full_output=True)
-            # Near an exact root MINPACK can report stagnation (status 5).
-            # Check the equations, not a status flag that rejects valid maps.
+            # UniAD uses the converged projection. MINPACK can also report
+            # stagnation at a valid root, so check residuals for other statuses.
             residual = np.asarray(info["fvec"])
             if (not np.isfinite(result).all() or not np.isfinite(residual).all()
-                    or abs(residual[0]) > 1e-8 or abs(residual[1]) > 1e-3):
+                    or (status != 1 and (abs(residual[0]) > 1e-8 or abs(residual[1]) > 1e-3))):
                 raise ValueError("official navigation georeference failed: " + message)
             self.lat_ref, self.lon_ref = result
             self._navigation = RoutePlanner(4., 50., lat_ref=self.lat_ref, lon_ref=self.lon_ref)
