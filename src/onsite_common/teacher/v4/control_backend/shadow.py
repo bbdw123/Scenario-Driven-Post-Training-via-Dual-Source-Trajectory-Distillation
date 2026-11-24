@@ -562,6 +562,9 @@ def _detour_body_is_clear(
     parking_lane_type: Any = None,
 ) -> bool:
     """Check every actor OBB and the native road for each swept ego body."""
+    # A swept-body heading needs at least one segment.
+    if len(points) < 2:
+        return False
     from ..scorer import _obb_corners
 
     ego_box = agent._vehicle.bounding_box
