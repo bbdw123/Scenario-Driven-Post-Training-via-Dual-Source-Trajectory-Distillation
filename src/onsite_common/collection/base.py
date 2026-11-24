@@ -44,6 +44,8 @@ class CollectionRequest:
     capture_profile: str = "compact"
     required_capabilities: Tuple[str, ...] = ()
     dry_run: bool = False
+    route_source_kind: str = "configured_project_source"
+    route_xml_sha256: Optional[str] = None
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)

@@ -36,6 +36,8 @@ class TeacherCollector(ClosedLoopCollector):
             "ONSITE_HEAVY_CAPTURE_HZ": str(request.profile.heavy_hz),
             "ONSITE_SEED_MANIFEST": str(run / "seed_manifest.json"),
             "ONSITE_ROUTE_XML": str(Path(request.route_xml).resolve()),
+            "ONSITE_ROUTE_SOURCE_KIND": request.route_source_kind,
+            "ONSITE_ROUTE_XML_SHA256": request.route_xml_sha256 or "",
             "ONSITE_LOG_DIR": str(Path(request.logs_dir).resolve()) if request.logs_dir else str(run / "logs"),
             "WORKER_TIMEOUT_SECONDS": str(request.worker_timeout),
             "CARLA_GPU_RANK": str(request.carla_gpu),
