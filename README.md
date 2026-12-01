@@ -67,3 +67,7 @@ Only `train_seed` routes can be admitted. Validation and frozen-holdout routes
 remain evaluation-only even when their score is high. The module does not
 modify `src/onsite_common/posttraining/v1/pool.py`, the official evaluator,
 CARLA, route XML or model weights.
+
+## Dual-Distillation Subset Selection (DDSS)
+
+[DDSS](docs/DDSS.zh.md) selects supervision rows from validated, frozen corrective and M0 retention pools. The optional native-training bridge verifies the source dataset hashes before applying the selected indices.

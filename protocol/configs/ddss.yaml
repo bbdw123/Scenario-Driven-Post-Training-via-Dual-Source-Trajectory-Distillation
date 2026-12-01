@@ -1,0 +1,27 @@
+selection_mode: offline_adapted
+budget_mode: fixed
+frac_C: 0.5
+frac_R: 1.0
+selection_seed: 20261201
+feature_definition: ego_dynamics_and_native_target_geometry_v1
+distance_metric: euclidean
+solver: highs
+batch_size: 96
+max_memory: 268435456
+timeout_seconds: 180
+rho: 0.5
+threshold: 0.9
+scenario_quota: 0
+segment_window_seconds: 1.0
+max_selected_per_window: 10
+retention_enabled: true
+experiments:
+  E0: [1.0, 1.0]
+  E1: [0.5, 1.0]
+  E2: [0.3, 1.0]
+  E3: [1.0, 0.5]
+  E4: [0.5, 0.5]
+  E5: [0.3, 0.5]
+  E6: [0.3, 0.3]
+  E7: [0.2, 0.3]
+  E8: [0.1, 0.2]
