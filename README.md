@@ -6,7 +6,7 @@ reference rollout, the frozen base model (M0) supplies a trajectory to retain.
 The two sources share a training pipeline, while closed-loop evaluation runs
 the student alone.
 
-This private repository contains the UniAD and VAD implementations and the
+This repository contains the UniAD and VAD implementations and the
 Bench2Drive experiment protocols. The paper focuses on UniAD. The presence of
 a retention path in the code does not establish that a particular checkpoint
 used retention samples. Check the dataset manifest and training configuration
