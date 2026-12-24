@@ -1,6 +1,28 @@
-# OnSite B2D M1 Framework
+# DualSourceDrive
 
-This private repository contains the source code and protocol definitions for scenario-aware privileged-teacher post-training of VAD and UniAD on B2D220.
+**Scenario-Driven Post-Training of End-to-End Autonomous Driving Models via Dual-Source Trajectory Distillation**
+
+DualSourceDrive pairs two forms of trajectory supervision. During a takeover,
+the privileged teacher supplies a corrective trajectory. During an autonomous
+reference rollout, the frozen base model (M0) supplies a trajectory to retain.
+The two sources share a training pipeline, while closed-loop evaluation runs
+the student alone.
+
+This private repository contains the UniAD and VAD implementations and the
+Bench2Drive experiment protocols. The paper focuses on UniAD. The presence of
+a retention path in the code does not establish that a particular checkpoint
+used retention samples. Check the dataset manifest and training configuration
+for each run.
+
+## Method and implementation
+
+| Component | Where to start |
+| --- | --- |
+| Teacher intervention and control authority | [Teacher v4](src/onsite_common/teacher/v4/README.md) · [Collection protocol](docs/B2D220_DAGGER_ROUND_PROTOCOL_20261122.zh.md) |
+| Correction and retention | [Trajectory losses](src/onsite_common/posttraining/v1/losses.py) · [Trainer](src/onsite_common/posttraining/v1/trainer.py) |
+| Planning input reuse | [UniAD planning cache](src/onsite_uniad/training/planning_cache.py) · [Training configuration](protocol/configs/training.yaml) |
+| Route allocation and evaluation | [B2D220 inventory](protocol/manifests/inventory/b2d220/b2d220_route_inventory_v1.json) · [Evaluation](src/onsite_common/evaluation/README.md) |
+| Optional subset selection | [DDSS](docs/DDSS.zh.md) · [Selection configuration](protocol/configs/ddss.yaml) |
 
 ## Included
 
