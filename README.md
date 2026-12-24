@@ -1,8 +1,6 @@
-# DualSourceDrive
+# Scenario-Driven Post-Training of End-to-End Autonomous Driving Models via Dual-Source Trajectory Distillation
 
-**Scenario-Driven Post-Training of End-to-End Autonomous Driving Models via Dual-Source Trajectory Distillation**
-
-DualSourceDrive pairs two forms of trajectory supervision. During a takeover,
+The proposed method pairs two forms of trajectory supervision. During a takeover,
 the privileged teacher supplies a corrective trajectory. During an autonomous
 reference rollout, the frozen base model (M0) supplies a trajectory to retain.
 The two sources share a training pipeline, while closed-loop evaluation runs
